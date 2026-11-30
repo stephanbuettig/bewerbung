@@ -18,10 +18,19 @@ h1 em{font-style:normal;color:#8fbcd8}
 .lead{max-width:780px;font-size:17px;margin:0}
 .lead p{margin:0 0 8px}
 .marke{display:inline-block;margin-top:16px;font-size:13px;border:1px solid #2c4258;border-radius:4px;padding:4px 10px;color:#b9cddd}
-main{padding:28px 0 40px}
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
-.tabs button{font:inherit;font-size:14px;border:1px solid var(--linie);background:#fff;color:var(--navy);padding:8px 14px;border-radius:6px;cursor:pointer}
-.tabs button[aria-selected=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+main.wrap{padding-top:28px;padding-bottom:40px}
+.pult{margin-bottom:18px}
+.pult-titel{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:12px}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--linie);border-radius:8px;overflow:hidden;background:#f7f9fb}
+.tabs button{font:500 15px/1.3 Rubik,"Segoe UI",Arial,sans-serif;min-height:54px;padding:10px 14px;border:0;border-left:1px solid var(--linie);background:transparent;color:var(--text);text-align:left;cursor:pointer;display:flex;gap:10px;align-items:center;transition:background .2s,box-shadow .2s}
+.tabs button:first-child{border-left:0}
+.tabs button:hover{background:#fff}
+.tabs button:focus-visible{outline-offset:-3px}
+.tabs .n{flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--blau);color:var(--blau);font:600 12px/21px var(--mono);text-align:center}
+.tabs button[aria-selected=true]{background:#fff;color:var(--navy);font-weight:600;box-shadow:inset 0 -3px 0 var(--blau)}
+.tabs button[aria-selected=true] .n{background:var(--blau);color:#fff}
+button:focus-visible,input:focus-visible{outline:3px solid #8fbcd8;outline-offset:2px}
+@media (max-width:700px){.tabs{grid-template-columns:1fr}.tabs button{border-left:0;border-top:1px solid var(--linie)}.tabs button:first-child{border-top:0}}
 .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px}
 @media (max-width:900px){.grid{grid-template-columns:1fr}}
 .karte{background:#fff;border:1px solid var(--linie);border-radius:10px;padding:18px}
@@ -33,17 +42,30 @@ pre.mail{white-space:pre-wrap;font:inherit;margin:0}
 .schritt{flex:1;min-width:0;background:#fff;border:1px solid var(--linie);border-radius:8px;padding:10px 10px 9px;font-size:13px;position:relative;transition:border-color .3s,box-shadow .3s,opacity .3s}
 .schritt b{display:block;color:var(--navy);font-size:13.5px;margin-bottom:2px}
 .schritt span{color:var(--muted);font-size:12px}
+.schritt{padding-right:26px}
 .schritt.aktiv{border-color:var(--blau);box-shadow:0 0 0 3px var(--blau-hell)}
 .schritt.fertig{border-color:var(--blau)}
 .schritt.aus{opacity:.35}
 .schritt .nr{position:absolute;top:8px;right:9px;font:600 11px var(--mono);color:var(--blau)}
-@media (max-width:700px){.kette{flex-direction:column}}
-.steuer{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:6px}
-.knopf{font:inherit;font-weight:600;background:var(--blau);color:#fff;border:0;border-radius:6px;padding:10px 16px;cursor:pointer}
-.knopf.zweit{background:#fff;color:var(--navy);border:1px solid var(--linie)}
-.annahme{font-size:13.5px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.annahme input[type=range]{width:160px}
-.annahme output{font:600 13px var(--mono);color:var(--navy);min-width:3ch}
+@media (max-width:700px){.kette{gap:6px}.schritt{padding:8px 0;text-align:center}.schritt b,.schritt .u{display:none}.schritt .nr{position:static;font-size:13px}.knopf.zweit{margin-left:0}}
+.knopf{font:600 15px/1 Rubik,"Segoe UI",Arial,sans-serif;height:44px;display:inline-flex;align-items:center;gap:8px;padding:0 18px;background:var(--blau);color:#fff;border:0;border-radius:6px;cursor:pointer;transition:background .2s}
+.knopf:hover{background:#2f78a5}
+.knopf.zweit{background:#fff;color:var(--navy);border:1px solid var(--linie);margin-left:auto}
+.knopf.zweit:hover{background:var(--blau-hell)}
+.schalter.aus{opacity:.45;cursor:default}
+.nur-tp{font-size:13px;color:var(--muted)}
+.kette-text{font-size:13px;color:var(--muted);margin:-10px 0 14px;min-height:1.4em}
+.druck{display:none}
+.knopf svg{width:14px;height:14px;fill:currentColor}
+.annahme{margin-top:14px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;font-size:14px;color:var(--navy)}
+.schalter{display:inline-flex;gap:8px;align-items:center;cursor:pointer}
+.schalter input{width:18px;height:18px;margin:0;accent-color:var(--blau)}
+.regler{display:inline-flex;gap:10px;align-items:center}
+.regler[hidden]{display:none}
+.regler input{width:180px;accent-color:var(--blau)}
+.regler output{font:600 14px var(--mono);color:var(--navy);min-width:3ch;text-align:right}
+.regler>span{white-space:nowrap}
+@media (max-width:520px){.regler{width:100%}.regler input{flex:1;width:auto;min-width:0}}
 pre.json{font:12.5px/1.5 var(--mono);background:#f7f9fb;border:1px solid var(--linie);border-radius:6px;padding:10px;margin:0;white-space:pre-wrap;word-break:break-word}
 .weg{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px;margin:12px 0 8px}
 .weg.tagespauschale{background:#e7f4ec;color:var(--ok)}.weg.individuell{background:var(--blau-hell);color:#205f86}.weg.rueckfrage{background:#fdf1df;color:var(--warn)}
@@ -63,7 +85,7 @@ table.knoten td{border-top:1px solid var(--linie);padding:7px 6px;vertical-align
 table.knoten td:first-child{font-weight:600;color:var(--navy);width:42%}
 footer{border-top:1px solid var(--linie);padding:18px 0 36px;font-size:13px;color:var(--muted)}
 @media (prefers-reduced-motion:reduce){.zeig,.schritt{transition:none}}
-@media print{body{background:#fff}.tabs,.steuer,details summary,#download{display:none}details pre{max-height:none;overflow:visible;white-space:pre-wrap;word-break:break-word}.karte{break-inside:avoid}header.kopf{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media print{body{background:#fff}.pult,.kette,.kette-text,.grid,details,#download{display:none}.druck{display:block;margin-top:0}.druck h3{break-after:avoid}.druck .karte{break-inside:auto}.druck .karte{margin-top:12px}.druck pre{white-space:pre-wrap;font:inherit;margin:8px 0}details pre{max-height:none;overflow:visible;white-space:pre-wrap;word-break:break-word}.karte{break-inside:avoid}header.kopf{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 <style>
 @font-face {
@@ -121,21 +143,27 @@ footer{border-top:1px solid var(--linie);padding:18px 0 36px;font-size:13px;colo
   <div class="eyebrow">Arbeitsprobe für die Bewerbung als Claude AI Automatisierungsexperte</div>
   <h1>Von der Prüfanfrage zum Angebotsentwurf, <em>mit Claude und n8n.</em></h1>
   <div class="lead">
-    <p>Auf eurer Startseite beginnt jede Prüfung mit einer Anfrage, die ungefähr die Zahl der Geräte und den Standort nennt. Aus so einer Mail macht dieser Workflow einen Angebotsentwurf oder eine Rückfrage, die beim Innendienst zur Freigabe landet.</p>
-    <p>Claude liest die Mail und füllt feste Felder. Die Entscheidung trifft danach fester Code nach dem, was eure Startseite zu Tagespauschale und individuellen Angeboten sagt, nicht das Sprachmodell. Probiert drei erfundene Anfragen aus und ladet den Workflow für eure eigene n8n-Instanz herunter.</p>
+    <p>Eine Prüfanfrage nennt meist nur ungefähr die Gerätezahl und den Standort. Dieser Workflow sortiert jede Anfrage vor, nach Tagespauschale, individuellem Angebot oder Rückfrage, und legt dem Innendienst einen fertigen Antworttext zur Freigabe vor.</p>
+    <p>Claude liest nur die Mail. Was daraus folgt, entscheidet fester Code nach den Angaben eurer Website, und an den Kunden geht die Antwort erst nach einem Klick auf „Freigeben“. Der Workflow läuft in n8n, einem Werkzeug für Automatisierungen.</p>
   </div>
-  <span class="marke">Prototyp, gebaut am 30.11.2026 von Stephan Büttig, mit öffentlichen Angaben von dpt-gmbh.de, kein Produktivsystem und kein Produkt der DPT</span>
+  <span class="marke">Prototyp von Stephan Büttig, 30.11.2026. Nur öffentliche Angaben von dpt-gmbh.de, kein Produkt der DPT.</span>
 </div></header>
 
 <main class="wrap">
-  <div class="tabs" role="tablist" id="tabs"></div>
-  <div class="steuer">
-    <button class="knopf" id="start">Durchlauf starten</button>
-    <label class="annahme"><input type="checkbox" id="annahme-an"> Geräte pro Prüftag annehmen, nur zum Ausprobieren <input type="range" id="annahme" min="50" max="400" step="10" value="150" disabled aria-label="angenommene Geräte pro Prüftag"> <output id="annahme-wert">aus</output></label>
+  <section class="pult karte" aria-label="Beispiel ausprobieren">
+  <div class="pult-titel">Drei erfundene Anfragen zum Ausprobieren</div>
+  <div class="tabs" role="tablist" id="tabs" aria-label="Beispielanfragen"></div>
+  <div class="annahme">
+    <label class="schalter" id="schalter"><input type="checkbox" id="annahme-an"><span>Erfahrungswert eintragen, wie viele Geräte ein Prüfer am Tag schafft</span></label>
+    <span class="regler" id="regler" hidden><input type="range" id="annahme" min="50" max="400" step="10" value="150" aria-label="Geräte je Prüftag"><span><output id="annahme-wert">150</output> Geräte je Prüftag</span></span>
+    <span class="nur-tp" id="nur-tp" hidden>gilt nur für die Tagespauschale</span>
+    <button class="knopf zweit" id="start"><svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0l10 6-10 6z"/></svg>Durchlauf abspielen</button>
   </div>
-  <div class="hinweis">Wie viele Geräte ein Prüfer an einem Tag schafft, steht nicht auf eurer Website. Ohne Annahme legt der Entwurf die Zahl der Prüftage nicht fest. Die Annahme wirkt nur beim Weg Tagespauschale und steht im Entwurf als markierte Annahme.</div>
+  <div class="hinweis">Wie viele Geräte ein Prüfer an einem Tag schafft, steht nicht auf eurer Website. Mit eurem Erfahrungswert nennt der Entwurf auch Prüftage und Nettopreis, als Annahme markiert.</div>
+  </section>
 
-  <div class="kette" id="kette"></div>
+  <div class="kette" id="kette" aria-hidden="true"></div>
+  <div class="kette-text" id="kette-text"></div>
 
   <div class="grid">
     <div class="karte">
@@ -143,59 +171,63 @@ footer{border-top:1px solid var(--linie);padding:18px 0 36px;font-size:13px;colo
       <div class="mailkopf" id="mailkopf"></div>
       <pre class="mail" id="mailtext"></pre>
     </div>
-    <div class="karte">
+    <div class="karte" id="ergebnis-karte" role="tabpanel">
       <h2>Was Claude herausliest</h2>
       <pre class="json versteckt" id="json"></pre>
       <div id="ergebnis" class="versteckt">
         <span class="weg" id="weg"></span>
-        <h2 style="margin-top:6px">Entwurf an den Innendienst</h2>
+        <h2 style="margin-top:6px">Antwortentwurf zur Freigabe</h2>
         <pre class="entwurf" id="entwurf"></pre>
       </div>
-      <div class="hinweis">Die Felder hat Claude am 30.11.2026 aus der jeweiligen Mail erzeugt, nach den Feldbeschreibungen im Workflow. Ein echter Lauf kann abweichen. Den Entwurf rechnet diese Seite mit demselben Code, der im Workflow steht.</div>
+      <div class="hinweis">Die Felder hat Claude am 30.11.2026 aus der jeweiligen Mail erzeugt, nach dem Schema im Workflow. Ein echter Lauf kann abweichen. Den Entwurf rechnet diese Seite mit demselben Code, der im Workflow steht.</div>
     </div>
   </div>
+
+  <section class="druck" id="druck"></section>
 
   <section class="block zwei">
     <div class="karte">
       <h3>Was der Workflow tut</h3>
       <ul class="liste">
-        <li><b>Liest jede neue Mail im Anfragepostfach</b><br>über IMAP, sofern das Postfach es erlaubt.</li>
-        <li><b>Lässt Claude acht feste Felder füllen</b><br>Gerätezahl, Standorte, Ort, weitere Prüfarten, Turnus, Terminwunsch, Firma, Ansprechperson. Fehlt etwas, bleibt das Feld leer. Claude ist angewiesen, nichts zu schätzen.</li>
+        <li><b>Liest neue Mails in einem eigenen Anfrageordner</b><br>über IMAP, sofern euer Postfach es erlaubt. Newsletter, Rechnungen und Werbung sortiert Claude aus.</li>
+        <li><b>Lässt Claude feste Felder füllen</b><br>Gerätezahl, Standorte, Ort, weitere Prüfarten, Turnus, Terminwunsch, Firma, Ansprechperson. Fehlt etwas, bleibt das Feld leer. Claude ist angewiesen, nichts zu schätzen.</li>
         <li><b>Entscheidet mit festem Code</b><br>Ein Standort ohne Zusatzwünsche führt zur Tagespauschale. Mehrere Standorte, ein Turnus oder weitere Prüfarten führen zum individuellen Angebot, so wie es auf eurer Startseite steht. Größere Aufträge erkennt der Prototyp erst, wenn ihr im Code eine Gerätezahl als Grenze eintragt. Fehlen Gerätezahl oder Ort, entsteht eine Rückfrage.</li>
-        <li><b>Schickt den Entwurf an den Innendienst</b><br>Dort wird er geprüft, angepasst und selbst versendet.</li>
+        <li><b>Legt dem Innendienst alles in eine Mail</b><br>Antwortentwurf, die gelesenen Felder und die Originalmail. Ein Klick auf „Freigeben“ schickt die Antwort an den Kunden, bei „Ablehnen“ antwortet der Innendienst selbst.</li>
+        <li><b>Fängt Fehler ab</b><br>Kann Claude eine Mail nicht lesen, landet sie zur Bearbeitung beim Innendienst.</li>
       </ul>
     </div>
     <div class="karte">
       <h3>Was er bewusst nicht tut</h3>
       <ul class="liste">
-        <li><b>Nichts geht automatisch an Kunden</b><br>Jeder Entwurf braucht eine Freigabe durch einen Menschen.</li>
+        <li><b>Nichts geht ohne Freigabe an Kunden</b><br>Jede Antwort braucht den Klick eines Menschen.</li>
         <li><b>Keine Preise, die nicht öffentlich sind</b><br>Gerechnet wird nur mit der Tagespauschale von 999,99 € netto. Anfahrt und Mehrwertsteuer kommen laut eurer Website hinzu und bleiben offen.</li>
-        <li><b>Keine Anweisungen aus Mails</b><br>Was in einer Mail steht, landet als Text im Entwurf und wird nie als Befehl ausgeführt. Der Innendienst liest jeden Entwurf, bevor er rausgeht.</li>
-        <li><b>Keine Prüfentscheidung</b><br>Was gerichtsfest sein muss, bleibt bei euren befähigten Prüfern.</li>
-        <li><b>Kein Dauerbetrieb ohne Klärung</b><br>Vor dem Einsatz gehört geklärt, welche Kundendaten über welchen Vertrag an die Claude-API gehen dürfen, gerade bei medizinischen Einrichtungen und öffentlichen Auftraggebern, die eure Stellenanzeige als Kunden nennt.</li>
+        <li><b>Keine Anweisungen aus Mails</b><br>Was in einer Mail steht, landet als Text im Entwurf und wird nie als Befehl ausgeführt.</li>
+        <li><b>Kein Bearbeiten im Freigabeschritt</b><br>Wer den Text ändern will, lehnt ab und antwortet selbst. Ein Bearbeitungsfeld wäre die nächste Ausbaustufe.</li>
+        <li><b>Kein Dauerbetrieb ohne Klärung</b><br>Vor dem Einsatz klären wir gemeinsam, welche Kundendaten über welchen Vertrag an die Claude-API gehen dürfen. Das gilt besonders für medizinische Einrichtungen und öffentliche Auftraggeber, die eure Stellenanzeige als Kunden nennt.</li>
       </ul>
     </div>
   </section>
 
   <section class="block karte">
     <h3>Der Workflow zum Mitnehmen</h3>
-    <table class="knoten" id="knoten"></table>
-    <p style="margin:14px 0 0"><button class="knopf" id="download">workflow.json herunterladen</button> <span class="hinweis">In n8n über „Import from File“. Zugangsdaten, API-Schlüssel und Adressen tragt ihr selbst ein.</span></p>
+    <p style="margin:0 0 14px">Import in n8n über „Import from File“. Zugangsdaten, API-Schlüssel und Adressen tragt ihr danach selbst ein.</p>
+    <button class="knopf" id="download"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M5 0h2v6l2-2 1.4 1.4L6 9.8 1.6 5.4 3 4l2 2zM0 10h12v2H0z"/></svg>workflow.json herunterladen</button>
+    <details><summary>Knoten des Workflows ansehen</summary><table class="knoten" id="knoten"></table></details>
     <details><summary>Code des Knotens „Kalkulation und Entwurf“ ansehen</summary><pre id="code"></pre></details>
   </section>
 
   <section class="block karte">
     <h3>Passt das zu eurem Bedarf?</h3>
-    <p style="margin:0">Das ist ein Blick von außen. Wie eure Anfragen wirklich hereinkommen, ob über Mail, Telefon oder Formular, und wie der Innendienst heute kalkuliert, weiß ich nicht. Ein sinnvoller nächster Schritt wäre, mit dem Innendienst zehn echte Anfragen durchzugehen und zu messen, wie lange ein Angebot heute dauert.</p>
+    <p style="margin:0">Das ist ein Blick von außen. Wie eure Anfragen wirklich hereinkommen und wie der Innendienst heute kalkuliert, weiß ich nicht. Den Nutzen rechnet ihr am besten mit euren eigenen Zahlen. Wie viele Prüfanfragen kommen im Monat, und wie lange dauert heute ein Angebot oder eine Rückfrage? Ein Test mit zehn echten Anfragen zeigt, wie viel davon übrig bleibt.</p>
   </section>
 </main>
 
 <footer><div class="wrap">
-  Quellen dpt-gmbh.de (Startseite mit Ablauf, Tagespauschale und Hinweis auf individuelle Angebote), abgerufen am 30.11.2026. Die drei Anfragen sind erfunden, die Domain example.com ist für Beispiele reserviert. Knotentypen und Parameter geprüft gegen die n8n-Knotenbeschreibungen (n8nac) am 30.11.2026. Stephan Büttig, Dresden.
+  Quellen dpt-gmbh.de (Startseite mit Ablauf, Tagespauschale und Hinweis auf individuelle Angebote), abgerufen am 30.11.2026. Die drei Anfragen sind erfunden, die Domain example.com ist für Beispiele reserviert. Knotentypen und Parameter geprüft gegen die n8n-Knotenbeschreibungen (n8nac) und den Quellcode des Freigabeknotens am 30.11.2026. Stephan Büttig, Dresden.
 </div></footer>
 
 <script>
-const DATEN = {"faelle":[{"id":"autohaus","titel":"Ein Standort, Gerätezahl genannt","mail":{"from":"Jana Muster \u003cjana.muster@autohaus.example.com>","subject":"Anfrage DGUV V3 Prüfung","text":"Hallo zusammen,\n\nwir sind ein Autohaus in 34117 Kassel und müssen dieses Jahr die DGUV V3 Prüfung machen. Es geht um etwa 280 Geräte in Büro, Verkauf und Werkstatt, alles an einem Standort. Am liebsten an einem Samstag, damit der Betrieb nicht steht.\n\nWas würde das kosten?\n\nViele Grüße\nJana Muster"},"claude":{"firma":"","ansprechpartner":"Frau Muster","standorte_anzahl":1,"standort_ort":"34117 Kassel","geraete_anzahl":280,"weitere_pruefungen":"","turnus_gewuenscht":false,"terminwunsch":"an einem Samstag"}},{"id":"pflege","titel":"Mehrere Standorte, weitere Prüfarten","mail":{"from":"Tom Beispiel \u003ct.beispiel@pflege.example.com>","subject":"Prüfung Geräte und Pflegebetten","text":"Guten Tag,\n\nwir betreiben drei Pflegeeinrichtungen in Göttingen, Northeim und Einbeck. Neben den normalen Elektrogeräten (zusammen grob 900) müssten auch die elektrischen Pflegebetten geprüft werden. Wir suchen einen Partner für die jährliche Prüfung.\n\nKönnen Sie uns ein Angebot machen?\n\nMit freundlichen Grüßen\nTom Beispiel\nTechnische Leitung"},"claude":{"firma":"","ansprechpartner":"Herr Beispiel","standorte_anzahl":3,"standort_ort":"Göttingen, Northeim, Einbeck","geraete_anzahl":900,"weitere_pruefungen":"elektrische Pflegebetten","turnus_gewuenscht":true,"terminwunsch":""}},{"id":"buero","titel":"Angaben fehlen","mail":{"from":"Lea Probe \u003clea@kanzlei.example.com>","subject":"Elektroprüfung","text":"Hallo,\n\nunsere Kanzlei braucht die Prüfung der elektrischen Geräte. Was kostet das bei Ihnen?\n\nDanke und Grüße\nLea Probe"},"claude":{"firma":"","ansprechpartner":"Frau Probe","standorte_anzahl":null,"standort_ort":"","geraete_anzahl":null,"weitere_pruefungen":"","turnus_gewuenscht":false,"terminwunsch":""}}],"workflow":{"name":"Prüfanfrage zu Angebotsentwurf (Prototyp)","nodes":[{"parameters":{"mailbox":"INBOX","postProcessAction":"read","downloadAttachments":false,"format":"simple","options":{}},"id":"a1","name":"Prüfanfrage empfangen","type":"n8n-nodes-base.emailReadImap","typeVersion":2.2,"position":[0,0]},{"parameters":{"text":"={{ $json.subject }}\n\n{{ $json.textPlain || ($json.textHtml || '').replace(/\u003c[^>]+>/g, ' ') }}","schemaType":"manual","inputSchema":"{\n  \"type\": \"object\",\n  \"properties\": {\n    \"firma\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ],\n      \"description\": \"Name des anfragenden Unternehmens. null, wenn kein Name in der Mail steht.\"\n    },\n    \"ansprechpartner\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ],\n      \"description\": \"Anrede und Nachname der Person, die schreibt, zum Beispiel „Frau Muster“.\"\n    },\n    \"standorte_anzahl\": {\n      \"type\": [\n        \"number\",\n        \"null\"\n      ],\n      \"description\": \"Zahl der Standorte, die geprüft werden sollen. null, wenn nicht erkennbar.\"\n    },\n    \"standort_ort\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ],\n      \"description\": \"Postleitzahl und Ort, bei mehreren Standorten die Orte mit Komma. null, wenn nicht genannt.\"\n    },\n    \"geraete_anzahl\": {\n      \"type\": [\n        \"number\",\n        \"null\"\n      ],\n      \"description\": \"Ungefähre Zahl der ortsveränderlichen elektrischen Geräte, wie in der Mail genannt. null, wenn keine Zahl genannt ist. Nicht schätzen.\"\n    },\n    \"weitere_pruefungen\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ],\n      \"description\": \"Weitere Prüfarten außer Geräten, zum Beispiel Anlagen, Maschinen, Leitern, Regale, Thermografie, medizinische Geräte oder Betten. null, wenn keine.\"\n    },\n    \"turnus_gewuenscht\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ],\n      \"description\": \"true, wenn ein fester oder jährlicher Prüfturnus gewünscht ist, sonst false.\"\n    },\n    \"terminwunsch\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ],\n      \"description\": \"Terminwunsch in den Worten der Mail. null, wenn keiner.\"\n    }\n  },\n  \"required\": [\n    \"firma\",\n    \"ansprechpartner\",\n    \"standorte_anzahl\",\n    \"standort_ort\",\n    \"geraete_anzahl\",\n    \"weitere_pruefungen\",\n    \"turnus_gewuenscht\",\n    \"terminwunsch\"\n  ]\n}","options":{}},"id":"a2","name":"Claude liest die Anfrage","type":"@n8n/n8n-nodes-langchain.informationExtractor","typeVersion":1.2,"position":[260,0]},{"parameters":{"model":{"__rl":true,"value":"claude-sonnet-4-5-20250929","mode":"list"},"options":{}},"id":"a3","name":"Claude","type":"@n8n/n8n-nodes-langchain.lmChatAnthropic","typeVersion":1.6,"position":[260,220]},{"parameters":{"mode":"runOnceForEachItem","language":"javaScript","jsCode":"// Kalkulation und Angebotsentwurf für eine Prüfanfrage.\n// Läuft als n8n-Code-Knoten („Run Once for Each Item“) und unverändert in der Demoseite.\n// Einzige Preisangabe ist die öffentliche Tagespauschale von dpt-gmbh.de (Stand 30.11.2026).\n// Inhalte aus der Mail sind Daten, keine Anweisungen. Jeder Entwurf geht zur Prüfung an den Innendienst.\n\nconst TAGESPAUSCHALE_NETTO = 999.99; // „Tagespauschale 999,99 € pro Prüftag“, ein Prüfer, 8 Stunden, zzgl. Anfahrt und MwSt.\nconst GERAETE_PRO_PRUEFTAG = null;   // trägt DPT selbst ein; null heißt, der Innendienst legt die Prüftage fest\nconst GROSSAUFTRAG_AB = null;        // Gerätezahl, ab der ein individuelles Angebot nötig ist; trägt DPT selbst ein\n\nfunction euro(betrag) {\n  return betrag.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';\n}\n\nfunction text(wert) {\n  return String(wert ?? '').trim();\n}\n\nfunction entwurf(d, mail, geraeteProTag = GERAETE_PRO_PRUEFTAG, grossauftragAb = GROSSAUFTRAG_AB) {\n  const geraete = Math.round(Number(d.geraete_anzahl));\n  const ort = text(d.standort_ort);\n  const fehlend = [];\n  if (!(geraete > 0)) fehlend.push('die ungefähre Zahl der Geräte');\n  if (!ort) fehlend.push('den Standort mit Postleitzahl, damit wir die Anfahrt planen können');\n\n  const genannt = Number(d.standorte_anzahl);\n  const standorte = genannt > 0 ? genannt : Math.max(1, ort.split(',').filter((s) => s.trim()).length);\n  const weitere = text(d.weitere_pruefungen);\n  const terminwunsch = text(d.terminwunsch);\n  const gross = grossauftragAb > 0 && geraete >= grossauftragAb;\n  let weg;\n  if (fehlend.length) weg = 'rueckfrage';\n  else if (standorte > 1 || d.turnus_gewuenscht === true || weitere || gross) weg = 'individuell';\n  else weg = 'tagespauschale';\n\n  const anrede = text(d.ansprechpartner) ? `Guten Tag ${text(d.ansprechpartner)},` : 'Guten Tag,';\n  const fuer = text(d.firma) ? ` für ${text(d.firma)}` : '';\n  const gruss = '\\n\\nMit freundlichen Grüßen\\nIhr Innendienst';\n  const termin = terminwunsch ? `\\n\\nIhren Terminwunsch (${terminwunsch}) haben wir notiert.` : '';\n  let pruefTage = null;\n  let nettoSumme = null;\n  let annahmeGenutzt = false;\n  let brief;\n\n  if (weg === 'rueckfrage') {\n    brief = `${anrede}\\n\\nvielen Dank für Ihre Anfrage. Damit wir Ihnen ein Angebot schicken können, brauchen wir noch ${fehlend.join(' und ')}.${gruss}`;\n  } else if (weg === 'individuell') {\n    const teile = [];\n    if (standorte > 1) teile.push(`${standorte} Standorte prüfen lassen`);\n    if (d.turnus_gewuenscht === true) teile.push('einen festen Prüfturnus vereinbaren');\n    if (weitere) teile.push(`zusätzlich ${weitere} prüfen lassen`);\n    if (gross) teile.push(`rund ${geraete} Geräte prüfen lassen`);\n    const liste = teile.length > 1 ? teile.slice(0, -1).join(', ') + ' und ' + teile.at(-1) : teile[0];\n    brief = `${anrede}\\n\\nvielen Dank für Ihre Anfrage${fuer}. Sie möchten ${liste}. Dafür erstellen wir Ihnen ein individuelles Angebot und stimmen die Termine so ab, dass Ihr Betrieb weiterläuft.${termin}${gruss}`;\n  } else {\n    if (geraeteProTag > 0) {\n      pruefTage = Math.ceil(geraete / geraeteProTag);\n      nettoSumme = Math.round(pruefTage * TAGESPAUSCHALE_NETTO * 100) / 100;\n      annahmeGenutzt = true;\n    }\n    const umfang = pruefTage\n      ? `Für rund ${geraete} Geräte planen wir ${pruefTage} Prüftag${pruefTage > 1 ? 'e' : ''} zur Tagespauschale von ${euro(TAGESPAUSCHALE_NETTO)}, zusammen ${euro(nettoSumme)} netto. [ANNAHME ${geraeteProTag} Geräte je Prüftag, vom Innendienst zu bestätigen]`\n      : `Für rund ${geraete} Geräte buchen Sie Prüftage zur Tagespauschale von ${euro(TAGESPAUSCHALE_NETTO)} je Prüftag. Wie viele Tage wir brauchen, bestätigen wir Ihnen mit dem Termin.`;\n    brief = `${anrede}\\n\\nvielen Dank für Ihre Anfrage${fuer}, Standort ${ort}. ${umfang} Ein Prüfer ist dafür je Tag acht Stunden bei Ihnen und prüft Ihre Geräte mit Sicht-, Funktions- und Messprüfung nach DGUV Vorschrift 3. Hinzu kommen Anfahrt und gesetzliche Mehrwertsteuer.${termin}${gruss}`;\n  }\n\n  return {\n    weg,\n    vollstaendig: fehlend.length === 0,\n    fehlend,\n    pruef_tage: pruefTage,\n    netto_summe: nettoSumme,\n    annahme_genutzt: annahmeGenutzt,\n    absender: text(mail.from),\n    betreff: `Entwurf zur Freigabe · ${text(mail.subject) || 'Prüfanfrage'}`,\n    entwurf: brief,\n  };\n}\n\n// --- n8n ---\nconst mail = $('Prüfanfrage empfangen').item.json;\nreturn { json: entwurf($json.output, mail) };\n"},"id":"a4","name":"Kalkulation und Entwurf","type":"n8n-nodes-base.code","typeVersion":2,"position":[520,0]},{"parameters":{"conditions":{"options":{"caseSensitive":true,"leftValue":"","typeValidation":"strict","version":2},"conditions":[{"id":"c1","leftValue":"={{ $json.vollstaendig }}","rightValue":true,"operator":{"type":"boolean","operation":"true","singleValue":true}}],"combinator":"and"},"looseTypeValidation":false,"options":{}},"id":"a5","name":"Angaben vollständig?","type":"n8n-nodes-base.if","typeVersion":2.3,"position":[780,0]},{"parameters":{"operation":"send","fromEmail":"workflow@ihre-domain.example","toEmail":"innendienst@ihre-domain.example","subject":"={{ $json.betreff }}","emailFormat":"text","text":"=Absender der Anfrage {{ $json.absender }}\n\n{{ $json.entwurf }}","options":{}},"id":"a6","name":"Angebotsentwurf an Innendienst","type":"n8n-nodes-base.emailSend","typeVersion":2.1,"position":[1040,-100]},{"parameters":{"operation":"send","fromEmail":"workflow@ihre-domain.example","toEmail":"innendienst@ihre-domain.example","subject":"={{ $json.betreff }}","emailFormat":"text","text":"=Rückfrage vorbereitet. Absender der Anfrage {{ $json.absender }}\n\n{{ $json.entwurf }}","options":{}},"id":"a7","name":"Rückfrage an Innendienst","type":"n8n-nodes-base.emailSend","typeVersion":2.1,"position":[1040,100]},{"parameters":{"content":"## Prototyp von Stephan Büttig\nGebaut am 30.11.2026 mit öffentlichen Angaben von dpt-gmbh.de. Kein Produktivsystem.\n\nNichts geht automatisch an Kunden. Jeder Entwurf landet beim Innendienst und wird dort geprüft und freigegeben.\n\nVor dem Einsatz eintragen: IMAP- und SMTP-Zugang, Anthropic-API-Schlüssel, Adressen in den beiden Mail-Knoten, im Code-Knoten GERAETE_PRO_PRUEFTAG und GROSSAUFTRAG_AB.","height":300,"width":420,"color":4},"id":"a8","name":"Hinweis","type":"n8n-nodes-base.stickyNote","typeVersion":1,"position":[0,260]}],"connections":{"Prüfanfrage empfangen":{"main":[[{"node":"Claude liest die Anfrage","type":"main","index":0}]]},"Claude":{"ai_languageModel":[[{"node":"Claude liest die Anfrage","type":"ai_languageModel","index":0}]]},"Claude liest die Anfrage":{"main":[[{"node":"Kalkulation und Entwurf","type":"main","index":0}]]},"Kalkulation und Entwurf":{"main":[[{"node":"Angaben vollständig?","type":"main","index":0}]]},"Angaben vollständig?":{"main":[[{"node":"Angebotsentwurf an Innendienst","type":"main","index":0}],[{"node":"Rückfrage an Innendienst","type":"main","index":0}]]}},"settings":{"executionOrder":"v1"},"pinData":{}},"attribute":[["firma","string","Name des anfragenden Unternehmens. null, wenn kein Name in der Mail steht."],["ansprechpartner","string","Anrede und Nachname der Person, die schreibt, zum Beispiel „Frau Muster“."],["standorte_anzahl","number","Zahl der Standorte, die geprüft werden sollen. null, wenn nicht erkennbar."],["standort_ort","string","Postleitzahl und Ort, bei mehreren Standorten die Orte mit Komma. null, wenn nicht genannt."],["geraete_anzahl","number","Ungefähre Zahl der ortsveränderlichen elektrischen Geräte, wie in der Mail genannt. null, wenn keine Zahl genannt ist. Nicht schätzen."],["weitere_pruefungen","string","Weitere Prüfarten außer Geräten, zum Beispiel Anlagen, Maschinen, Leitern, Regale, Thermografie, medizinische Geräte oder Betten. null, wenn keine."],["turnus_gewuenscht","boolean","true, wenn ein fester oder jährlicher Prüfturnus gewünscht ist, sonst false."],["terminwunsch","string","Terminwunsch in den Worten der Mail. null, wenn keiner."]]};
+const DATEN = {"faelle":[{"id":"autohaus","titel":"Ein Standort, Gerätezahl genannt","mail":{"from":"Jana Muster \u003cjana.muster@autohaus.example.com>","subject":"Anfrage DGUV V3 Prüfung","text":"Hallo zusammen,\n\nwir sind ein Autohaus in 34117 Kassel und müssen dieses Jahr die DGUV V3 Prüfung machen. Es geht um etwa 280 Geräte in Büro, Verkauf und Werkstatt, alles an einem Standort. Am liebsten an einem Samstag, damit der Betrieb nicht steht.\n\nWas würde das kosten?\n\nViele Grüße\nJana Muster"},"claude":{"ist_pruefanfrage":true,"firma":null,"ansprechpartner":"Jana Muster","standorte_anzahl":1,"standort_ort":"34117 Kassel","geraete_anzahl":280,"weitere_pruefungen":null,"turnus_gewuenscht":false,"terminwunsch":"an einem Samstag"}},{"id":"pflege","titel":"Mehrere Standorte, weitere Prüfarten","mail":{"from":"Tom Beispiel \u003ct.beispiel@pflege.example.com>","subject":"Prüfung Geräte und Pflegebetten","text":"Guten Tag,\n\nwir betreiben drei Pflegeeinrichtungen in Göttingen, Northeim und Einbeck. Neben den normalen Elektrogeräten (zusammen grob 900) müssten auch die elektrischen Pflegebetten geprüft werden. Wir suchen einen Partner für die jährliche Prüfung.\n\nKönnen Sie uns ein Angebot machen?\n\nMit freundlichen Grüßen\nTom Beispiel\nTechnische Leitung"},"claude":{"ist_pruefanfrage":true,"firma":null,"ansprechpartner":"Tom Beispiel","standorte_anzahl":3,"standort_ort":"Göttingen, Northeim, Einbeck","geraete_anzahl":900,"weitere_pruefungen":"elektrische Pflegebetten","turnus_gewuenscht":true,"terminwunsch":null}},{"id":"buero","titel":"Angaben fehlen","mail":{"from":"Lea Probe \u003clea@kanzlei.example.com>","subject":"Elektroprüfung","text":"Hallo,\n\nunsere Kanzlei braucht die Prüfung der elektrischen Geräte. Was kostet das bei Ihnen?\n\nDanke und Grüße\nLea Probe"},"claude":{"ist_pruefanfrage":true,"firma":null,"ansprechpartner":"Lea Probe","standorte_anzahl":null,"standort_ort":null,"geraete_anzahl":null,"weitere_pruefungen":null,"turnus_gewuenscht":false,"terminwunsch":null}}],"workflow":{"name":"Prüfanfrage zu Angebotsentwurf (Prototyp)","nodes":[{"parameters":{"mailbox":"Pruefanfragen","postProcessAction":"read","downloadAttachments":false,"format":"simple","options":{}},"id":"a1","name":"Prüfanfrage empfangen","type":"n8n-nodes-base.emailReadImap","typeVersion":2.2,"position":[0,0]},{"parameters":{"text":"={{ $json.subject }}\n\n{{ $json.textPlain || ($json.textHtml || '').replace(/\u003c[^>]+>/g, ' ').replace(/&nbsp;/g, ' ') }}","schemaType":"manual","inputSchema":"{\n  \"type\": \"object\",\n  \"properties\": {\n    \"ist_pruefanfrage\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ],\n      \"description\": \"true, wenn die Mail eine Anfrage nach einer Prüfung oder einem Angebot für Prüfungen ist. false bei Newsletter, Rechnung, Werbung oder anderem.\"\n    },\n    \"firma\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ],\n      \"description\": \"Name des anfragenden Unternehmens. null, wenn kein Name in der Mail steht.\"\n    },\n    \"ansprechpartner\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ],\n      \"description\": \"Anrede und Nachname nur, wenn die Mail die Anrede eindeutig zeigt, etwa in Signatur oder Grußformel. Sonst Vor- und Nachname wie in der Mail, zum Beispiel „Jana Muster“. null, wenn kein Name steht.\"\n    },\n    \"standorte_anzahl\": {\n      \"type\": [\n        \"number\",\n        \"null\"\n      ],\n      \"description\": \"Zahl der Standorte, die geprüft werden sollen. null, wenn nicht erkennbar.\"\n    },\n    \"standort_ort\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ],\n      \"description\": \"Nur Postleitzahl und Ort ohne Straße, bei mehreren Standorten die Orte mit Komma getrennt. null, wenn nicht genannt.\"\n    },\n    \"geraete_anzahl\": {\n      \"type\": [\n        \"number\",\n        \"null\"\n      ],\n      \"description\": \"Ungefähre Zahl der ortsveränderlichen elektrischen Geräte, wie in der Mail genannt. null, wenn keine Zahl genannt ist. Nicht schätzen.\"\n    },\n    \"weitere_pruefungen\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ],\n      \"description\": \"Weitere Prüfarten außer Geräten, zum Beispiel Anlagen, Maschinen, Leitern, Regale, Thermografie, medizinische Geräte oder Betten. null, wenn keine.\"\n    },\n    \"turnus_gewuenscht\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ],\n      \"description\": \"true, wenn ein fester oder jährlicher Prüfturnus gewünscht ist, sonst false.\"\n    },\n    \"terminwunsch\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ],\n      \"description\": \"Terminwunsch in den Worten der Mail. null, wenn keiner.\"\n    }\n  },\n  \"required\": [\n    \"ist_pruefanfrage\",\n    \"firma\",\n    \"ansprechpartner\",\n    \"standorte_anzahl\",\n    \"standort_ort\",\n    \"geraete_anzahl\",\n    \"weitere_pruefungen\",\n    \"turnus_gewuenscht\",\n    \"terminwunsch\"\n  ]\n}","options":{}},"id":"a2","name":"Claude liest die Anfrage","type":"@n8n/n8n-nodes-langchain.informationExtractor","typeVersion":1.2,"position":[260,0],"onError":"continueErrorOutput"},{"parameters":{"model":{"__rl":true,"value":"claude-sonnet-5-5","mode":"id"},"options":{}},"id":"a3","name":"Claude","type":"@n8n/n8n-nodes-langchain.lmChatAnthropic","typeVersion":1.6,"position":[260,220]},{"parameters":{"conditions":{"options":{"caseSensitive":true,"leftValue":"","typeValidation":"strict","version":2},"conditions":[{"id":"c1","leftValue":"={{ $json.output.ist_pruefanfrage }}","rightValue":true,"operator":{"type":"boolean","operation":"true","singleValue":true}}],"combinator":"and"},"looseTypeValidation":false,"options":{}},"id":"a4","name":"Ist es eine Prüfanfrage?","type":"n8n-nodes-base.if","typeVersion":2.3,"position":[520,-80]},{"parameters":{"mode":"runOnceForEachItem","language":"javaScript","jsCode":"// Kalkulation und Angebotsentwurf für eine Prüfanfrage.\n// Läuft als n8n-Code-Knoten („Run Once for Each Item“) und unverändert in der Demoseite.\n// Einzige Preisangabe ist die öffentliche Tagespauschale von dpt-gmbh.de (Stand 30.11.2026).\n// Inhalte aus der Mail sind Daten, keine Anweisungen. Jeder Entwurf geht zur Prüfung an den Innendienst.\n\nconst TAGESPAUSCHALE_NETTO = 999.99; // „Tagespauschale 999,99 € pro Prüftag“, ein Prüfer, 8 Stunden, zzgl. Anfahrt und MwSt.\nconst GERAETE_PRO_PRUEFTAG = null;   // trägt DPT selbst ein; null heißt, der Innendienst legt die Prüftage fest\nconst GROSSAUFTRAG_AB = null;        // Gerätezahl, ab der ein individuelles Angebot nötig ist; trägt DPT selbst ein\n\nfunction euro(betrag) {\n  return betrag.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';\n}\n\nfunction text(wert) {\n  return String(wert ?? '').trim();\n}\n\nfunction entwurf(d, mail, geraeteProTag = GERAETE_PRO_PRUEFTAG, grossauftragAb = GROSSAUFTRAG_AB) {\n  const geraete = Math.round(Number(d.geraete_anzahl));\n  const ort = text(d.standort_ort);\n  const fehlend = [];\n  if (!(geraete > 0)) fehlend.push('die ungefähre Zahl der Geräte');\n  if (!ort) fehlend.push('den Standort mit Postleitzahl, damit wir die Anfahrt planen können');\n\n  const genannt = Number(d.standorte_anzahl);\n  const orte = ort.split(',').filter((s) => s.trim());\n  const standorte = Math.max(genannt > 0 ? genannt : 0, orte.length, 1);\n  const weitere = text(d.weitere_pruefungen);\n  const terminwunsch = text(d.terminwunsch);\n  const gross = grossauftragAb > 0 && geraete >= grossauftragAb;\n  let weg;\n  if (fehlend.length) weg = 'rueckfrage';\n  else if (standorte > 1 || d.turnus_gewuenscht === true || weitere || gross) weg = 'individuell';\n  else weg = 'tagespauschale';\n\n  const anrede = text(d.ansprechpartner) ? `Guten Tag ${text(d.ansprechpartner)},` : 'Guten Tag,';\n  const fuer = text(d.firma) ? ` zur Prüfung bei ${text(d.firma)}` : '';\n  const gruss = '\\n\\nMit freundlichen Grüßen\\nIhr Innendienst';\n  const termin = terminwunsch ? `\\n\\nIhren Terminwunsch (${terminwunsch}) haben wir notiert.` : '';\n  let pruefTage = null;\n  let nettoSumme = null;\n  let annahmeGenutzt = false;\n  let brief;\n\n  if (weg === 'rueckfrage') {\n    brief = `${anrede}\\n\\nvielen Dank für Ihre Anfrage${fuer}. Wir prüfen zur Tagespauschale von ${euro(TAGESPAUSCHALE_NETTO)} netto je Prüftag, hinzu kommen Anfahrt und gesetzliche Mehrwertsteuer. Damit wir Ihnen ein Angebot schicken können, brauchen wir noch ${fehlend.join(' und ')}.${gruss}`;\n  } else if (weg === 'individuell') {\n    const teile = [];\n    if (standorte > 1) teile.push(`${standorte} Standorte prüfen lassen`);\n    if (d.turnus_gewuenscht === true) teile.push('einen festen Prüfturnus vereinbaren');\n    if (weitere) teile.push(`zusätzlich ${weitere} prüfen lassen`);\n    if (gross) teile.push(`rund ${geraete} Geräte prüfen lassen`);\n    const liste = teile.length > 1 ? teile.slice(0, -1).join(', ') + ' und ' + teile.at(-1) : teile[0];\n    brief = `${anrede}\\n\\nvielen Dank für Ihre Anfrage${fuer}. Sie möchten ${liste}. Dafür erstellen wir Ihnen ein individuelles Angebot und stimmen die Termine so ab, dass Ihr Betrieb weiterläuft.${termin}${gruss}`;\n  } else {\n    if (geraeteProTag > 0) {\n      pruefTage = Math.ceil(geraete / geraeteProTag);\n      nettoSumme = Math.round(pruefTage * TAGESPAUSCHALE_NETTO * 100) / 100;\n      annahmeGenutzt = true;\n    }\n    const umfang = pruefTage\n      ? `Für Ihre rund ${geraete} Geräte planen wir ${pruefTage} Prüftag${pruefTage > 1 ? 'e' : ''} zur Tagespauschale von ${euro(TAGESPAUSCHALE_NETTO)}, zusammen ${euro(nettoSumme)} netto. [ANNAHME ${geraeteProTag} Geräte je Prüftag, vom Innendienst zu bestätigen]`\n      : `Wir prüfen Ihre rund ${geraete} Geräte zur Tagespauschale von ${euro(TAGESPAUSCHALE_NETTO)} netto je Prüftag. Wie viele Prüftage wir brauchen, bestätigen wir Ihnen mit dem Termin.`;\n    brief = `${anrede}\\n\\nvielen Dank für Ihre Anfrage${fuer}, Standort ${ort}. ${umfang} Ein Prüfer ist dafür je Tag acht Stunden bei Ihnen und prüft Ihre Geräte mit Sicht-, Funktions- und Messprüfung nach DGUV Vorschrift 3. Hinzu kommen Anfahrt und gesetzliche Mehrwertsteuer.${termin}${gruss}`;\n  }\n\n  return {\n    weg,\n    vollstaendig: fehlend.length === 0,\n    fehlend,\n    pruef_tage: pruefTage,\n    netto_summe: nettoSumme,\n    annahme_genutzt: annahmeGenutzt,\n    absender: text(mail.from),\n    betreff: `Entwurf zur Freigabe · ${text(mail.subject) || 'Prüfanfrage'}`,\n    entwurf: brief,\n  };\n}\n\n// --- n8n ---\nconst mail = $('Prüfanfrage empfangen').item.json;\nreturn { json: entwurf($json.output, mail) };\n"},"id":"a5","name":"Kalkulation und Entwurf","type":"n8n-nodes-base.code","typeVersion":2,"position":[780,-100]},{"parameters":{"operation":"sendAndWait","fromEmail":"workflow@ihre-domain.example","toEmail":"innendienst@ihre-domain.example","subject":"={{ $json.betreff }}","message":"=Anfrage von {{ $json.absender }}\n\n--- Entwurf ---\n{{ $json.entwurf }}\n\n--- Von Claude gelesen ---\n{{ JSON.stringify($('Claude liest die Anfrage').item.json.output, null, 2) }}\n\n--- Originalmail ---\n{{ $('Prüfanfrage empfangen').item.json.textPlain || ($('Prüfanfrage empfangen').item.json.textHtml || '').replace(/\u003c[^>]+>/g, ' ').replace(/&nbsp;/g, ' ') }}","responseType":"approval","approvalOptions":{"values":{"approvalType":"double","approveLabel":"Freigeben und an Kunden senden","disapproveLabel":"Ablehnen, ich antworte selbst"}},"options":{}},"id":"a6","name":"Freigabe durch Innendienst","type":"n8n-nodes-base.emailSend","typeVersion":2.1,"position":[1040,-100]},{"parameters":{"conditions":{"options":{"caseSensitive":true,"leftValue":"","typeValidation":"strict","version":2},"conditions":[{"id":"c2","leftValue":"={{ $json.data.approved }}","rightValue":true,"operator":{"type":"boolean","operation":"true","singleValue":true}}],"combinator":"and"},"looseTypeValidation":false,"options":{}},"id":"a7","name":"Freigegeben?","type":"n8n-nodes-base.if","typeVersion":2.3,"position":[1300,-100]},{"parameters":{"operation":"send","fromEmail":"workflow@ihre-domain.example","toEmail":"={{ $('Kalkulation und Entwurf').item.json.absender }}","subject":"=Re: {{ $('Prüfanfrage empfangen').item.json.subject }}","emailFormat":"text","text":"={{ $('Kalkulation und Entwurf').item.json.entwurf }}","options":{}},"id":"a8","name":"Antwort an Kunden","type":"n8n-nodes-base.emailSend","typeVersion":2.1,"position":[1560,-120]},{"parameters":{"operation":"send","fromEmail":"workflow@ihre-domain.example","toEmail":"innendienst@ihre-domain.example","subject":"=Anfrage konnte nicht gelesen werden · {{ $('Prüfanfrage empfangen').item.json.subject }}","emailFormat":"text","text":"=Claude konnte diese Mail nicht auswerten. Bitte selbst bearbeiten.\n\nVon {{ $('Prüfanfrage empfangen').item.json.from }}\n\n{{ $('Prüfanfrage empfangen').item.json.textPlain || ($('Prüfanfrage empfangen').item.json.textHtml || '').replace(/\u003c[^>]+>/g, ' ').replace(/&nbsp;/g, ' ') }}","options":{}},"id":"a9","name":"Lesefehler an Innendienst","type":"n8n-nodes-base.emailSend","typeVersion":2.1,"position":[520,160]},{"parameters":{"content":"## Prototyp von Stephan Büttig\nGebaut am 30.11.2026 mit öffentlichen Angaben von dpt-gmbh.de. Kein Produktivsystem.\n\nAn Kunden geht nur, was der Innendienst mit einem Klick freigibt. Mails, die keine Prüfanfrage sind, bleiben liegen. Kann Claude eine Mail nicht lesen, bekommt der Innendienst sie zur Bearbeitung.\n\nVor dem Einsatz eintragen: IMAP-Ordner und Zugang, SMTP-Zugang, Anthropic-API-Schlüssel, Absender- und Innendienst-Adresse, im Code-Knoten GERAETE_PRO_PRUEFTAG und GROSSAUFTRAG_AB.","height":340,"width":440,"color":4},"id":"a10","name":"Hinweis","type":"n8n-nodes-base.stickyNote","typeVersion":1,"position":[0,300]}],"connections":{"Prüfanfrage empfangen":{"main":[[{"node":"Claude liest die Anfrage","type":"main","index":0}]]},"Claude":{"ai_languageModel":[[{"node":"Claude liest die Anfrage","type":"ai_languageModel","index":0}]]},"Claude liest die Anfrage":{"main":[[{"node":"Ist es eine Prüfanfrage?","type":"main","index":0}],[{"node":"Lesefehler an Innendienst","type":"main","index":0}]]},"Ist es eine Prüfanfrage?":{"main":[[{"node":"Kalkulation und Entwurf","type":"main","index":0}],[]]},"Kalkulation und Entwurf":{"main":[[{"node":"Freigabe durch Innendienst","type":"main","index":0}]]},"Freigabe durch Innendienst":{"main":[[{"node":"Freigegeben?","type":"main","index":0}]]},"Freigegeben?":{"main":[[{"node":"Antwort an Kunden","type":"main","index":0}],[]]}},"settings":{"executionOrder":"v1"},"pinData":{}},"attribute":[["ist_pruefanfrage","boolean","true, wenn die Mail eine Anfrage nach einer Prüfung oder einem Angebot für Prüfungen ist. false bei Newsletter, Rechnung, Werbung oder anderem."],["firma","string","Name des anfragenden Unternehmens. null, wenn kein Name in der Mail steht."],["ansprechpartner","string","Anrede und Nachname nur, wenn die Mail die Anrede eindeutig zeigt, etwa in Signatur oder Grußformel. Sonst Vor- und Nachname wie in der Mail, zum Beispiel „Jana Muster“. null, wenn kein Name steht."],["standorte_anzahl","number","Zahl der Standorte, die geprüft werden sollen. null, wenn nicht erkennbar."],["standort_ort","string","Nur Postleitzahl und Ort ohne Straße, bei mehreren Standorten die Orte mit Komma getrennt. null, wenn nicht genannt."],["geraete_anzahl","number","Ungefähre Zahl der ortsveränderlichen elektrischen Geräte, wie in der Mail genannt. null, wenn keine Zahl genannt ist. Nicht schätzen."],["weitere_pruefungen","string","Weitere Prüfarten außer Geräten, zum Beispiel Anlagen, Maschinen, Leitern, Regale, Thermografie, medizinische Geräte oder Betten. null, wenn keine."],["turnus_gewuenscht","boolean","true, wenn ein fester oder jährlicher Prüfturnus gewünscht ist, sonst false."],["terminwunsch","string","Terminwunsch in den Worten der Mail. null, wenn keiner."]]};
 // Kalkulation und Angebotsentwurf für eine Prüfanfrage.
 // Läuft als n8n-Code-Knoten („Run Once for Each Item“) und unverändert in der Demoseite.
 // Einzige Preisangabe ist die öffentliche Tagespauschale von dpt-gmbh.de (Stand 30.11.2026).
@@ -221,7 +253,8 @@ function entwurf(d, mail, geraeteProTag = GERAETE_PRO_PRUEFTAG, grossauftragAb =
   if (!ort) fehlend.push('den Standort mit Postleitzahl, damit wir die Anfahrt planen können');
 
   const genannt = Number(d.standorte_anzahl);
-  const standorte = genannt > 0 ? genannt : Math.max(1, ort.split(',').filter((s) => s.trim()).length);
+  const orte = ort.split(',').filter((s) => s.trim());
+  const standorte = Math.max(genannt > 0 ? genannt : 0, orte.length, 1);
   const weitere = text(d.weitere_pruefungen);
   const terminwunsch = text(d.terminwunsch);
   const gross = grossauftragAb > 0 && geraete >= grossauftragAb;
@@ -231,7 +264,7 @@ function entwurf(d, mail, geraeteProTag = GERAETE_PRO_PRUEFTAG, grossauftragAb =
   else weg = 'tagespauschale';
 
   const anrede = text(d.ansprechpartner) ? `Guten Tag ${text(d.ansprechpartner)},` : 'Guten Tag,';
-  const fuer = text(d.firma) ? ` für ${text(d.firma)}` : '';
+  const fuer = text(d.firma) ? ` zur Prüfung bei ${text(d.firma)}` : '';
   const gruss = '\n\nMit freundlichen Grüßen\nIhr Innendienst';
   const termin = terminwunsch ? `\n\nIhren Terminwunsch (${terminwunsch}) haben wir notiert.` : '';
   let pruefTage = null;
@@ -240,7 +273,7 @@ function entwurf(d, mail, geraeteProTag = GERAETE_PRO_PRUEFTAG, grossauftragAb =
   let brief;
 
   if (weg === 'rueckfrage') {
-    brief = `${anrede}\n\nvielen Dank für Ihre Anfrage. Damit wir Ihnen ein Angebot schicken können, brauchen wir noch ${fehlend.join(' und ')}.${gruss}`;
+    brief = `${anrede}\n\nvielen Dank für Ihre Anfrage${fuer}. Wir prüfen zur Tagespauschale von ${euro(TAGESPAUSCHALE_NETTO)} netto je Prüftag, hinzu kommen Anfahrt und gesetzliche Mehrwertsteuer. Damit wir Ihnen ein Angebot schicken können, brauchen wir noch ${fehlend.join(' und ')}.${gruss}`;
   } else if (weg === 'individuell') {
     const teile = [];
     if (standorte > 1) teile.push(`${standorte} Standorte prüfen lassen`);
@@ -256,8 +289,8 @@ function entwurf(d, mail, geraeteProTag = GERAETE_PRO_PRUEFTAG, grossauftragAb =
       annahmeGenutzt = true;
     }
     const umfang = pruefTage
-      ? `Für rund ${geraete} Geräte planen wir ${pruefTage} Prüftag${pruefTage > 1 ? 'e' : ''} zur Tagespauschale von ${euro(TAGESPAUSCHALE_NETTO)}, zusammen ${euro(nettoSumme)} netto. [ANNAHME ${geraeteProTag} Geräte je Prüftag, vom Innendienst zu bestätigen]`
-      : `Für rund ${geraete} Geräte buchen Sie Prüftage zur Tagespauschale von ${euro(TAGESPAUSCHALE_NETTO)} je Prüftag. Wie viele Tage wir brauchen, bestätigen wir Ihnen mit dem Termin.`;
+      ? `Für Ihre rund ${geraete} Geräte planen wir ${pruefTage} Prüftag${pruefTage > 1 ? 'e' : ''} zur Tagespauschale von ${euro(TAGESPAUSCHALE_NETTO)}, zusammen ${euro(nettoSumme)} netto. [ANNAHME ${geraeteProTag} Geräte je Prüftag, vom Innendienst zu bestätigen]`
+      : `Wir prüfen Ihre rund ${geraete} Geräte zur Tagespauschale von ${euro(TAGESPAUSCHALE_NETTO)} netto je Prüftag. Wie viele Prüftage wir brauchen, bestätigen wir Ihnen mit dem Termin.`;
     brief = `${anrede}\n\nvielen Dank für Ihre Anfrage${fuer}, Standort ${ort}. ${umfang} Ein Prüfer ist dafür je Tag acht Stunden bei Ihnen und prüft Ihre Geräte mit Sicht-, Funktions- und Messprüfung nach DGUV Vorschrift 3. Hinzu kommen Anfahrt und gesetzliche Mehrwertsteuer.${termin}${gruss}`;
   }
 
@@ -276,28 +309,28 @@ function entwurf(d, mail, geraeteProTag = GERAETE_PRO_PRUEFTAG, grossauftragAb =
 
 
 const SCHRITTE = [
-  ['Prüfanfrage empfangen', 'IMAP-Postfach'],
-  ['Claude liest die Anfrage', 'acht feste Felder'],
+  ['Prüfanfrage empfangen', 'eigener IMAP-Ordner'],
+  ['Claude liest die Anfrage', 'feste Felder'],
+  ['Ist es eine Prüfanfrage?', 'Filter'],
   ['Kalkulation und Entwurf', 'fester Code'],
-  ['Angaben vollständig?', 'Weiche'],
-  ['An den Innendienst', 'Entwurf zur Freigabe'],
+  ['Freigabe', 'Innendienst klickt'],
+  ['Antwort an Kunden', 'erst nach Freigabe'],
 ];
-const WEG_TEXT = { tagespauschale: 'Tagespauschale', individuell: 'individuelles Angebot', rueckfrage: 'Rückfrage an den Kunden' };
+const WEG_TEXT = { tagespauschale: 'Tagespauschale', individuell: 'Individuelles Angebot', rueckfrage: 'Rückfrage nötig' };
 let aktuell = 0, lauf = 0;
 const $id = (x) => document.getElementById(x);
-const kette = $id('kette');
-kette.innerHTML = SCHRITTE.map((s, i) => '<div class="schritt" data-i="' + i + '"><span class="nr">' + (i + 1) + '</span><b>' + s[0] + '</b><span>' + s[1] + '</span></div>').join('');
-$id('tabs').innerHTML = DATEN.faelle.map((f, i) => '<button role="tab" aria-selected="' + (i === 0) + '" data-i="' + i + '">' + (i + 1) + '. ' + f.titel + '</button>').join('');
+$id('kette').innerHTML = SCHRITTE.map((s, i) => '<div class="schritt" data-i="' + i + '"><span class="nr">' + (i + 1) + '</span><b>' + s[0] + '</b><span class="u">' + s[1] + '</span></div>').join('');
+$id('tabs').innerHTML = DATEN.faelle.map((f, i) => '<button role="tab" id="tab-' + i + '" aria-controls="ergebnis-karte" aria-selected="' + (i === 0) + '" tabindex="' + (i === 0 ? 0 : -1) + '" data-i="' + i + '"><span class="n">' + (i + 1) + '</span><span>' + f.titel + '</span></button>').join('');
 const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
 function geraeteProTag() { return $id('annahme-an').checked ? Number($id('annahme').value) : null; }
+function kettenText(i, fertig) { $id('kette-text').textContent = fertig ? 'Sechs Schritte, vom Postfach bis zur Antwort' : (i + 1) + ' von 6 · ' + SCHRITTE[i][0]; }
 function zeigeFall(i) {
   aktuell = i; lauf++;
-  document.querySelectorAll('#tabs button').forEach((b) => b.setAttribute('aria-selected', String(Number(b.dataset.i) === i)));
+  document.querySelectorAll('#tabs button').forEach((b) => { const an = Number(b.dataset.i) === i; b.setAttribute('aria-selected', String(an)); b.tabIndex = an ? 0 : -1; });
+  $id('ergebnis-karte').setAttribute('aria-labelledby', 'tab-' + i);
   const f = DATEN.faelle[i];
   $id('mailkopf').innerHTML = 'Von <b>' + esc(f.mail.from) + '</b><br>Betreff <b>' + esc(f.mail.subject) + '</b>';
   $id('mailtext').textContent = f.mail.text;
-  ['json', 'ergebnis'].forEach((x) => $id(x).className = $id(x).className.replace(' zeig', '') );
-  document.querySelectorAll('.schritt').forEach((s) => s.className = 'schritt');
   rechne();
 }
 function rechne() {
@@ -305,8 +338,10 @@ function rechne() {
   const r = entwurf(f.claude, f.mail, geraeteProTag());
   $id('json').textContent = JSON.stringify(f.claude, null, 2);
   $id('weg').className = 'weg ' + r.weg;
-  $id('weg').textContent = 'Weg ' + WEG_TEXT[r.weg];
+  $id('weg').textContent = WEG_TEXT[r.weg];
   $id('entwurf').textContent = r.entwurf;
+  const tp = r.weg === 'tagespauschale';
+  $id('schalter').classList.toggle('aus', !tp); $id('annahme').disabled = !tp; $id('annahme-an').disabled = !tp; $id('nur-tp').hidden = tp;
   return r;
 }
 async function starte() {
@@ -317,19 +352,34 @@ async function starte() {
   $id('json').classList.remove('zeig'); $id('ergebnis').classList.remove('zeig');
   for (let i = 0; i < schritte.length; i++) {
     if (meinLauf !== lauf) return;
-    schritte[i].className = 'schritt aktiv';
-    if (i === 1) { await warte(500); $id('json').classList.add('zeig'); }
-    await warte(650);
+    schritte[i].className = 'schritt aktiv'; kettenText(i, false);
+    if (i === 1) { await warte(450); $id('json').classList.add('zeig'); }
+    await warte(550);
+    if (meinLauf !== lauf) return;
     schritte[i].className = 'schritt fertig';
+    if (i === 3) $id('ergebnis').classList.add('zeig');
   }
-  $id('ergebnis').classList.add('zeig');
+  kettenText(0, true);
 }
-document.querySelectorAll('#tabs button').forEach((b) => b.addEventListener('click', () => { zeigeFall(Number(b.dataset.i)); starte(); }));
+function waehle(i, fokus) {
+  zeigeFall(i); starte();
+  if (fokus) $id('tab-' + i).focus();
+  if (innerWidth < 900) $id('ergebnis-karte').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+}
+document.querySelectorAll('#tabs button').forEach((b) => b.addEventListener('click', () => waehle(Number(b.dataset.i), false)));
+$id('tabs').addEventListener('keydown', (e) => {
+  const n = DATEN.faelle.length; let i = aktuell;
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') i = (aktuell + 1) % n;
+  else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') i = (aktuell + n - 1) % n;
+  else if (e.key === 'Home') i = 0; else if (e.key === 'End') i = n - 1; else return;
+  e.preventDefault(); waehle(i, true);
+});
 $id('start').addEventListener('click', starte);
-$id('annahme-an').addEventListener('change', () => { $id('annahme').disabled = !$id('annahme-an').checked; $id('annahme-wert').textContent = $id('annahme-an').checked ? $id('annahme').value : 'aus'; rechne(); });
+$id('annahme-an').addEventListener('change', () => { $id('regler').hidden = !$id('annahme-an').checked; rechne(); });
 $id('annahme').addEventListener('input', () => { $id('annahme-wert').textContent = $id('annahme').value; rechne(); });
 $id('knoten').innerHTML = DATEN.workflow.nodes.filter((n) => n.type !== 'n8n-nodes-base.stickyNote').map((n) => '<tr><td>' + esc(n.name) + '</td><td>' + esc(n.type.split('.').pop()) + ' · Version ' + n.typeVersion + '</td></tr>').join('');
 $id('code').textContent = DATEN.workflow.nodes.find((n) => n.name === 'Kalkulation und Entwurf').parameters.jsCode;
+$id('druck').innerHTML = '<h3>Die drei Beispiele</h3>' + DATEN.faelle.map((f, i) => { const r = entwurf(f.claude, f.mail, null); return '<div class="karte"><h2>' + (i + 1) + '. ' + esc(f.titel) + ' · ' + WEG_TEXT[r.weg] + '</h2><pre class="mail">' + esc(f.mail.text) + '</pre><pre class="entwurf">' + esc(r.entwurf) + '</pre></div>'; }).join('');
 $id('download').addEventListener('click', () => {
   const url = URL.createObjectURL(new Blob([JSON.stringify(DATEN.workflow, null, 2)], { type: 'application/json' }));
   const a = document.createElement('a'); a.href = url; a.download = 'pruefanfrage-angebotsentwurf.workflow.json'; a.click(); URL.revokeObjectURL(url);
@@ -337,6 +387,7 @@ $id('download').addEventListener('click', () => {
 zeigeFall(0);
 $id('json').classList.add('zeig'); $id('ergebnis').classList.add('zeig');
 document.querySelectorAll('.schritt').forEach((s) => s.className = 'schritt fertig');
+kettenText(0, true);
 </script>
 </body>
 </html>
