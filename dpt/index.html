@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Stephan Büttig · Claude-Automatisierung für DPT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+
+:root{--bg:#fff;--bg-2:#f3f3f3;--fg:#112030;--muted:#5c6270;--line:#dfe3e8;--sky:#112030;--lane:#3d8ab8;--signal:#2a6d96;--panel:#f3f3f3;--paper:#fff;--paper-fg:#112030;--paper-muted:#5c6270;--paper-line:#dfe3e8;--docs-bg:#f3f3f3;--docs-line:#dfe3e8;--docs-accent:#3d8ab8;--deck-bg:#fff;--deck-fg:#112030;--deck-muted:#5c6270;--deck-accent:#3d8ab8;--deck-em:#3d8ab8;--deck-line:#dfe3e8;--deck-wash:none;--display:"Rubik","Segoe UI",Arial,sans-serif;--body:"Rubik","Segoe UI",Helvetica,Arial,sans-serif;--mono:"IBM Plex Mono",Menlo,Consolas,monospace;color-scheme:light}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.55}
+a{color:var(--lane)}h1,h2,h3,h4{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.12}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:clamp(16px,4vw,40px)}
+.eyebrow{font-family:var(--body);font-weight:600;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--lane)}
+.bar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:18px;min-height:60px}
+.bar nav{display:flex;gap:18px;justify-content:center;white-space:nowrap;overflow:hidden}@media (max-width:1400px){.bar nav{display:none}}
+.bar nav a{color:var(--muted);text-decoration:none;font-size:14px}.bar nav a:hover{color:var(--fg)}
+.bar .cta{flex-wrap:nowrap;justify-content:flex-end}@media (max-width:760px){.bar .wrap{grid-template-columns:1fr;gap:8px;padding-block:8px}.bar .cta{flex-wrap:wrap;justify-content:flex-start}}
+.brand{font-family:var(--display);font-weight:700;font-size:15px;display:inline-flex;align-items:center;gap:8px}.brand i{width:10px;height:10px;background:var(--lane);display:inline-block;border-radius:1px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--fg);color:var(--fg);background:transparent;border-radius:2px;padding:9px 16px;font:500 14px var(--body);cursor:pointer;text-decoration:none;transition:background .24s cubic-bezier(.2,0,0,1),color .24s cubic-bezier(.2,0,0,1)}
+.btn:hover,.btn:focus-visible{background:var(--fg);color:#fff;outline:none}.btn.solid{background:var(--lane);border-color:var(--lane);color:#fff}.btn.solid:hover{background:var(--signal);border-color:var(--signal)}
+.langswitch button[aria-pressed="true"]{background:var(--fg);color:#fff}
+.cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.hero{border-bottom:1px solid var(--line)}
+.hero .wrap{padding-block:clamp(48px,7vw,88px) clamp(40px,6vw,72px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(34px,4.8vw,58px);font-weight:600;max-width:18ch;letter-spacing:-.015em}.hero h1 em{font-style:normal;color:var(--lane)}
+.hero p.lead{font-size:clamp(17px,1.8vw,19px);max-width:56ch;margin:20px 0 0;color:#333}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:var(--muted);margin-top:20px}.hero .meta b{color:var(--fg);font-weight:600}
+.hero .cta{margin-top:26px}
+.rule{display:block;height:3px;background:var(--lane);width:64px;margin-bottom:18px}
+.reveal{opacity:1;transform:none;transition:opacity .4s cubic-bezier(.2,0,0,1),transform .4s cubic-bezier(.2,0,0,1)}.js .reveal.pending{opacity:0;transform:translateY(10px)}
+figure.diagram{margin:0}figure.diagram svg{width:100%;max-width:100%;height:auto;display:block}figure.diagram figcaption{font-size:13px;color:var(--muted);margin-top:10px}
+.dg{color:var(--fg);font-family:var(--body)}.dg text{font-size:12px;fill:currentColor}.dg .lbl{font-size:11px;fill:var(--muted)}.dg .box{fill:#fff;stroke:currentColor;stroke-width:1.2}.dg .box.hot{stroke:var(--lane);stroke-width:1.6}
+.dg .ln{fill:none;stroke:currentColor;stroke-width:1.2}.dg .ln.hot{stroke:var(--lane)}.dg .ln.dash{stroke-dasharray:4 4}.dg .pk{fill:var(--lane)}
+.js .dg .draw{stroke-dasharray:1200;stroke-dashoffset:1200;animation:draw .9s cubic-bezier(.2,0,0,1) forwards}
+.js .dg .pop{opacity:0;transform:translateY(6px);animation:pop .4s cubic-bezier(.2,0,0,1) forwards}
+.js .dg .slide{opacity:0;transform:translateX(-10px);animation:pop .45s cubic-bezier(.2,0,0,1) forwards}
+.dg .ring{fill:none;stroke:var(--lane);stroke-width:1.5;opacity:0}.dg .fill{stroke-width:2.5}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes pop{to{opacity:1;transform:none}}
+section.block{padding-block:clamp(56px,8vw,96px);border-bottom:1px solid var(--line)}
+section.block:nth-of-type(even){background:var(--bg-2)}
+section.block h2{font-size:clamp(26px,3.6vw,40px);font-weight:600;margin-top:10px;max-width:26ch;letter-spacing:-.015em}
+.intro{max-width:64ch;color:#333;margin:18px 0 0}
+.missions{margin-top:36px;border-top:2px solid var(--fg);counter-reset:m}
+.mission{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px;padding:22px 0;border-bottom:1px solid var(--line);counter-increment:m}
+@media (max-width:760px){.mission{grid-template-columns:1fr;gap:10px}}
+.mission .ask{font-family:var(--display);font-weight:600;font-size:18px;line-height:1.25;position:relative;padding-left:44px}
+.mission .ask::before{content:counter(m,decimal-leading-zero);position:absolute;left:0;top:2px;font:600 13px var(--mono);color:var(--lane)}
+.mission .ask small{display:block;font-weight:400;font-size:13px;color:var(--muted);margin-top:6px}
+.mission .door{display:none}
+.mission .have{color:#333;font-size:15px;position:relative;padding-left:18px}.mission .have::before{content:"";position:absolute;left:0;top:7px;width:8px;height:8px;background:var(--lane);transform:scaleX(0);transform-origin:left;transition:transform .4s cubic-bezier(.2,0,0,1)}.mission.in .have::before{transform:none}.mission .have b{color:var(--fg)}
+.req{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:28px}
+.req>div{background:#fff;border:1px solid var(--line);border-top:3px solid var(--lane);padding:18px 20px;display:grid;gap:6px;align-content:start}
+.req h3{font-size:17px;font-weight:600}.req p{margin:0;font-size:14.5px;color:#333}.req .q{font:600 11px var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.gov{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:36px}
+.gov article{background:#fff;border:1px solid var(--line);padding:22px;display:grid;gap:8px;opacity:1;transition:box-shadow .4s cubic-bezier(.2,0,0,1)}
+.gov article.in{box-shadow:0 10px 30px rgba(29,29,29,.06)}
+.gov .k{font:600 11px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--lane)}.gov h3{font-size:19px;font-weight:600}.gov p{margin:0;font-size:15px;color:#333}
+.river{margin-top:36px}.river svg.path{display:none}
+.stations{list-style:none;margin:0;padding:0;position:relative}
+.stations::before{content:"";position:absolute;left:163px;top:0;bottom:0;width:1px;background:var(--line)}
+.station{display:grid;grid-template-columns:140px 1fr;gap:46px;padding:16px 0 22px;position:relative}
+.station::before{content:"";position:absolute;left:158px;top:24px;width:11px;height:11px;border-radius:50%;background:#fff;border:2px solid var(--muted)}
+.station.now::before{background:var(--lane);border-color:var(--lane)}
+.station .when{font-size:13px;color:var(--muted);padding-top:4px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.station h3{font-size:18px;font-weight:600}.station .org{color:var(--muted);font-size:14px;margin:2px 0 6px}.station p{margin:0;color:#333;max-width:66ch;font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.tag{font-size:12px;border:1px solid var(--line);padding:2px 8px;color:var(--muted);background:#fff}.tag.hot{border-color:var(--lane);color:var(--lane)}
+@media (max-width:640px){.stations::before{left:5px}.station{grid-template-columns:1fr;gap:4px;padding-left:22px}.station::before{left:0}}
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:36px}
+.step{background:#fff;border:1px solid var(--line);padding:22px;display:grid;gap:10px;align-content:start}
+.step .k{font:600 11px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--lane)}.step h3{font-size:20px;font-weight:600}
+.step ul{margin:0;padding-left:18px;color:#333;font-size:15px}.step li{margin:4px 0}
+.note{margin-top:22px;font-size:14px;color:var(--muted);max-width:70ch}
+.docs{border-top:1px solid var(--docs-line)}
+@media (prefers-reduced-motion:reduce){.reveal,.mission .have::before,.gov article,.btn{transition:none}.js .reveal.pending{opacity:1;transform:none}.js .dg .draw,.js .dg .pop,.js .dg .slide{animation:none;stroke-dashoffset:0;opacity:1;transform:none}}
+.hero .wrap.one{display:block;padding-bottom:0;max-width:820px;text-align:center}.hero .wrap.one h1{max-width:none;margin-inline:auto}.hero .wrap.one .lead,.hero .wrap.one .meta,.hero .wrap.one .cta{margin-inline:auto;justify-content:center}.hero .rule{margin-inline:auto}.hero .wrap.band{display:block;padding-top:40px;padding-bottom:clamp(40px,6vw,72px)}figure.wide figcaption{text-align:center}@media print{#doc-cover{font-size:10pt;line-height:1.34}#doc-cover p{margin:5pt 0}#doc-cover .sign{margin-top:4pt}#doc-cover .name{font-size:18pt}#doc-cover ul.ach{margin:3pt 0}#doc-cover ul.ach li{margin:2pt 0}#doc-cover hr{margin:6pt 0}#doc-cover .subject{font-size:12pt}#doc-cover .contact{font-size:8.5pt}}
+
+html[lang="de"] .en{display:none!important}
+html[lang="en"] .de{display:none!important}
+.langswitch{display:inline-flex;border:1px solid var(--line);border-radius:3px;overflow:hidden;font:500 12px var(--mono);letter-spacing:.08em}
+.langswitch button{background:transparent;border:0;color:var(--muted);padding:7px 10px;cursor:pointer;font:inherit}
+.langswitch button[aria-pressed="true"]{background:var(--sky);color:var(--bg)}
+
+
+.docs{padding-block:clamp(56px,8vw,96px);background:var(--docs-bg);color:var(--paper-fg);border-top:1px solid var(--docs-line)}
+.docs .eyebrow{color:var(--docs-accent)}
+.docs h2{color:var(--paper-fg)}
+.docs .btn{border-color:var(--paper-fg);color:var(--paper-fg)}
+.docs .btn:hover,.docs .btn:focus-visible{background:var(--paper-fg);color:#fff}
+.doc-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;max-width:820px;margin:48px auto 0}
+.doc-head h2{font-size:clamp(26px,3.5vw,36px);font-weight:700;margin:0}
+.doc{background:var(--paper);color:var(--paper-fg);max-width:820px;margin:24px auto 0;padding:clamp(28px,5vw,64px);box-shadow:0 18px 50px rgba(4,4,64,.14);font-size:15px;line-height:1.5;border-top:4px solid var(--bg)}
+.doc .name{font-family:var(--display);font-size:30px;font-weight:700;line-height:1}
+.doc .contact{font-size:13px;color:var(--paper-muted);margin-top:8px}
+.doc .contact span+span::before{content:" · ";color:#aab0c8}
+.doc hr{border:0;border-top:1px solid var(--paper-line);margin:18px 0}
+.doc .subject{font-family:var(--display);font-weight:600;font-size:19px;margin-top:4px}
+.doc .dateline{font-size:13px;color:var(--paper-muted);margin-top:4px}
+.doc p{margin:12px 0;max-width:none;hyphens:auto;-webkit-hyphens:auto}
+.doc ul.ach li{hyphens:auto;-webkit-hyphens:auto}
+.doc ul.ach{padding-left:18px;margin:12px 0}
+.doc ul.ach li{margin:7px 0}
+.doc .sign{margin-top:22px}
+.doc h3{font-family:var(--display);font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--paper-muted);margin:26px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--paper-line)}
+.cv{--cv-col:124px;--cv-gap:16px}
+.cv .job{display:grid;grid-template-columns:var(--cv-col) minmax(0,1fr);gap:var(--cv-gap);margin:14px 0}
+.cv .job .when{font-family:var(--mono);font-size:11.5px;color:var(--paper-muted);padding-top:3px;white-space:nowrap;letter-spacing:-.01em}
+.cv .job h4{margin:0;font-size:15px;font-weight:600;font-family:var(--body)}
+.cv .job .org{font-size:13px;color:var(--paper-muted);margin:2px 0 6px}
+.cv .job ul{padding-left:18px;margin:0}
+.cv .job li{margin:4px 0;font-size:14px}
+.cv .skills{display:grid;grid-template-columns:var(--cv-col) minmax(0,1fr);gap:6px var(--cv-gap);font-size:14px}
+.cv .skills b{font-weight:600;font-size:.92em;line-height:1.3}
+.cv .pubs{margin:0 0 0 calc(var(--cv-col) + var(--cv-gap));padding-left:18px}
+.cv .pubs li{font-size:13.5px;margin:5px 0}
+@media (max-width:640px){.cv .job,.cv .skills{grid-template-columns:1fr;gap:4px}.cv .pubs{margin-left:0}}
+footer{padding:40px 0 60px;color:var(--paper-muted);font-size:13px;text-align:center;background:var(--docs-bg)}
+.deckblatt{display:none}
+@media print{
+  @page deck{size:A4;margin:0}
+  body[data-print="all"] .deckblatt{display:block;page:deck;position:relative;width:210mm;height:297mm;overflow:hidden;background:var(--deck-bg);color:var(--deck-fg);break-after:page;page-break-after:always;-webkit-print-color-adjust:exact;print-color-adjust:exact;margin:0}
+  body[data-print="all"] .deckblatt canvas{position:absolute;inset:0;width:100%;height:100%}
+  body[data-print="all"] .deckblatt .dk{position:relative;height:100%;padding:16mm 16mm 18mm;display:grid;grid-template-rows:auto 1fr auto;gap:6mm;background:var(--deck-wash)}
+  .deckblatt .eyebrow{color:var(--deck-accent);font-size:8.5pt}
+  .deckblatt .dk-top{display:flex;justify-content:space-between;gap:8mm}
+  .deckblatt h1{font-size:30pt;font-weight:800;max-width:15ch;color:var(--deck-fg);margin:0}
+  .deckblatt h1 em{font-style:normal;color:var(--deck-em)}
+  .deckblatt .dk-mid p{font-size:11pt;max-width:70ch;color:var(--deck-muted);margin:5mm 0 0}
+  .deckblatt .dk-match{width:100%;border-collapse:collapse;margin-top:8mm;font-size:8.6pt;line-height:1.3}
+  .deckblatt .dk-match th{text-align:left;font:500 7.5pt var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--deck-accent);padding:0 3mm 2mm 0;border-bottom:1px solid var(--deck-line)}
+  .deckblatt .dk-match td{vertical-align:top;padding:2.4mm 4mm 2.4mm 0;border-bottom:1px solid var(--deck-line);color:var(--deck-muted)}
+  .deckblatt .dk-match td:first-child{font-family:var(--display);font-weight:600;color:var(--deck-fg);width:36%}
+  .deckblatt .dk-foot{display:flex;justify-content:space-between;gap:6mm;font-size:8pt;color:var(--deck-muted);flex-wrap:wrap}
+  .deckblatt .dk-foot b{color:var(--deck-fg);font-weight:500}
+  .deckblatt .dk-foot i{display:inline-block;width:2.2mm;height:2.2mm;border-radius:50%;background:var(--deck-accent);margin-right:2mm}
+  body[data-print="all"] #doc-cover{break-after:page;page-break-after:always}
+  body[data-print="all"] #doc-cv{break-before:page}
+  @page{size:A4;margin:13mm 16mm}
+  :root,html,body{background:#fff!important;color:#111;color-scheme:light!important}
+  body{font-size:11pt}
+  .bar,.hero,section.block,.doc-head,footer{display:none!important}
+  .docs{padding:0;background:#fff;border:0}
+  .doc{box-shadow:none;margin:0;padding:0;max-width:none;background:#fff;color:#111;border-top:0}
+  a{color:#111;text-decoration:none}
+  body[data-print="cover"] #doc-cv{display:none!important}
+  body[data-print="cv"] #doc-cover{display:none!important}
+  .doc{font-size:10.5pt;line-height:1.4}
+  .cv{font-size:10pt;line-height:1.36}
+  .doc p{orphans:3;widows:3;max-width:none}
+  .doc p,.doc li{hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:8 4 4}
+  .doc .name{font-size:22pt}
+  .doc .contact{font-size:9pt}
+  .doc hr{margin:10pt 0}
+  .doc .subject{font-size:13pt}
+  .doc ul.ach li{margin:4pt 0;break-inside:avoid}
+  .doc .sign{break-before:avoid}
+  .doc h3{break-after:avoid;page-break-after:avoid;margin:14pt 0 6pt;font-size:9pt}
+  .cv .summary{font-size:9.8pt;break-inside:avoid}
+  .cv .job{break-inside:auto;page-break-inside:auto;margin:8pt 0}
+  .cv .job li{break-inside:avoid;page-break-inside:avoid}
+  .cv .job h4,.cv .job .org{break-after:avoid;page-break-after:avoid}
+  .cv .job li:first-child{break-before:avoid}
+  .cv .job li{font-size:9.4pt;margin:1.5pt 0}
+  .cv .job h4{font-size:10.5pt}
+  .cv .job .org{font-size:9pt}
+  .cv .skills{font-size:9.4pt;gap:3pt var(--cv-gap)}
+  .cv .skills b,.cv .skills span{break-inside:avoid}
+  .cv .pubs{break-inside:avoid}
+  .cv .pubs li{font-size:9.3pt}
+  .cv h3+.job,.cv h3+.skills,.cv h3+.pubs{break-before:avoid}
+  .cv .pagebreak{break-before:auto}
+  .cv h3{break-after:avoid;page-break-after:avoid}
+}
+
+</style>
+</head>
+<body>
+<script>document.body.classList.add("js")</script>
+<header class="bar"><div class="wrap"><span class="brand"><i aria-hidden="true"></i>Stephan Büttig</span><nav aria-label="Sections"><a href="#mission"><span class="de" >Aufgaben</span></a><a href="#governance"><span class="de" >Passpunkte</span></a><a href="#path"><span class="de" >Weg</span></a><a href="#plan"><span class="de" >Erste 90 Tage</span></a><a href="#cover"><span class="de" >Anschreiben</span></a></nav><div class="cta"><button class="btn" type="button" data-print="cover"><span class="de" >Anschreiben PDF</span></button></div></div></header><section class="hero"><div class="wrap one"><div><span class="rule reveal"></span><span class="de eyebrow reveal" >Bewerbung · Claude AI Automatisierungsexperte (m/w/d) · DPT Deutsche Prüftechnik, remote</span><h1 class="de reveal" >Von der Anfrage bis zur Rechnung, <em>mit Claude.</em></h1><p class="de lead reveal" >Auf eurer Startseite steht der Ablauf in vier Schritten. Anfrage mit Gerätezahl und Standort, Angebot und Termin, Prüfung vor Ort, Protokoll in der App. Dahinter kommen Sammelrechnung und Monatsreporting. Genau solche Ketten automatisiere ich, mit Claude für das Verstehen und Schreiben und n8n für den Ablauf. Bei einem Online-Händler laufen Kundenanfragen und Rechnungen mit n8n, einem PIM-System und Sprachmodellen. Claude nutze ich seit über zwei Jahren intensiv.</p><div class="meta reveal"><span class="de" ><b>Claude</b> seit über 2 Jahren</span><span class="de" >KI-Use-Cases seit <b>2022</b></span><span class="de" >im Beruf seit <b>2014</b></span><span class="de" >wohnt in <b>Dresden</b></span></div><div class="cta reveal"><a class="btn solid" href="#cover"><span class="de" >Anschreiben lesen</span></a><a class="btn" href="#mission"><span class="de" >Eure Aufgaben, meine Belege</span></a></div></div></div><div class="wrap band"><figure class="diagram wide"><svg class="dg" viewBox="0 0 970 180" role="img" aria-label="Euer Ablauf aus vier Schritten, ergänzt um Abrechnung. Claude bereitet vor, sortiert und schreibt mit, n8n verbindet die Systeme dazwischen. Was gerichtsfest sein muss, bleibt bei den befähigten Prüfern."><defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs><path id="pf" class="ln" style="stroke:none" d="M60 84 H910"/><line class="ln draw" style="animation-delay:0.40s" x1="96" y1="84" x2="194" y2="84" marker-end="url(#ar2)"/><line class="ln draw" style="animation-delay:0.55s" x1="266" y1="84" x2="364" y2="84" marker-end="url(#ar2)"/><line class="ln draw" style="animation-delay:0.70s" x1="436" y1="84" x2="534" y2="84" marker-end="url(#ar2)"/><line class="ln draw" style="animation-delay:0.85s" x1="606" y1="84" x2="704" y2="84" marker-end="url(#ar2)"/><line class="ln draw" style="animation-delay:1.00s" x1="776" y1="84" x2="874" y2="84" marker-end="url(#ar2)"/><g class="pop" style="animation-delay:0.30s"><circle class="box" cx="60" cy="84" r="34"/><text x="60" y="146" text-anchor="middle" font-weight="600">Anfrage</text></g><g class="pop" style="animation-delay:0.40s"><circle class="box" cx="230" cy="84" r="34"/><text x="230" y="146" text-anchor="middle" font-weight="600">Angebot</text></g><g class="pop" style="animation-delay:0.50s"><path class="box hot" d="M400 44 l34 10 v30 q0 26 -34 38 q-34 -12 -34 -38 v-30 z"/><path class="ln hot draw" style="animation-delay:1.2s" d="M389 82 l8 8 l15 -16"/><text x="400" y="146" text-anchor="middle" font-weight="600">Prüfen</text><text class="lbl" x="400" y="163" text-anchor="middle">Prüfer entscheiden</text></g><g class="pop" style="animation-delay:0.60s"><circle class="box" cx="570" cy="84" r="34"/><text x="570" y="146" text-anchor="middle" font-weight="600">Termin</text></g><g class="pop" style="animation-delay:0.70s"><circle class="box" cx="740" cy="84" r="34"/><text x="740" y="146" text-anchor="middle" font-weight="600">Protokoll</text></g><g class="pop" style="animation-delay:0.80s"><circle class="box" cx="910" cy="84" r="34"/><text x="910" y="146" text-anchor="middle" font-weight="600">Rechnung</text></g><circle class="pk" r="5" opacity="0"><animate attributeName="opacity" to="1.0" begin="1.4s" dur=".01s" fill="freeze"/><animateMotion dur="7s" begin="1.4s" repeatCount="indefinite" calcMode="spline" keySplines="0.2 0 0 1" keyTimes="0;1"><mpath href="#pf"/></animateMotion></circle><circle class="pk" r="5" opacity="0"><animate attributeName="opacity" to="0.75" begin="3.7s" dur=".01s" fill="freeze"/><animateMotion dur="7s" begin="3.7s" repeatCount="indefinite" calcMode="spline" keySplines="0.2 0 0 1" keyTimes="0;1"><mpath href="#pf"/></animateMotion></circle><circle class="pk" r="5" opacity="0"><animate attributeName="opacity" to="0.5" begin="6.0s" dur=".01s" fill="freeze"/><animateMotion dur="7s" begin="6.0s" repeatCount="indefinite" calcMode="spline" keySplines="0.2 0 0 1" keyTimes="0;1"><mpath href="#pf"/></animateMotion></circle></svg><figcaption>Euer Ablauf aus vier Schritten, ergänzt um Abrechnung. Claude bereitet vor, sortiert und schreibt mit, n8n verbindet die Systeme dazwischen. Was gerichtsfest sein muss, bleibt bei den befähigten Prüfern.</figcaption></figure></div></section><section class="block" id="mission"><div class="wrap"><span class="de eyebrow" >Eure Aufgaben</span><h2 class="de" >Sechs Aufgaben aus eurer Anzeige. Was ich heute schon tue.</h2><p class="de intro" >Links eure Anzeige, rechts mein Beleg aus dem Lebenslauf.</p><div class="missions"><div class="mission"><div class="ask"><span class="de" >Prozesse analysieren, Potenziale finden</span><small class="de" >in verschiedenen Unternehmensbereichen</small></div><div class="door"><svg viewBox="0 0 40 20"><path d="M2 10h30"/><circle cx="35" cy="10" r="4"/></svg></div><div class="have"><b class="de" >Erst der Ablauf, dann das Werkzeug</b><br><span class="de" >Bei der Digitalagentur Sachsen suche ich seit 2022 Abläufe, in denen KI Beschäftigten Arbeit abnimmt. Der Use-Case-Radar bewertet Ideen nach Nutzen und Machbarkeit, der Feasibility-Analyzer prüft, ob ein Vorhaben trägt.</span></div></div><div class="mission"><div class="ask"><span class="de" >Workflows mit Claude AI entwickeln</span><small class="de" >implementieren und optimieren</small></div><div class="door"><svg viewBox="0 0 40 20"><path d="M2 10h30"/><circle cx="35" cy="10" r="4"/></svg></div><div class="have"><b class="de" >Über zwei Jahre im Alltag</b><br><span class="de" >Claude und ChatGPT nutze ich seit über zwei Jahren intensiv für eigene Automatisierungsprojekte und Softwareentwicklung, heute mit einem Claude-Max-Abo. Mit Claude Code entwickle ich, über MCP binde ich Sprachmodelle an eigene Systeme an. Die Abläufe selbst baue ich in n8n, das Claude mit den übrigen Systemen verbindet, beim Online-Händler etwa mit dem PIM-System.</span></div></div><div class="mission"><div class="ask"><span class="de" >Wiederkehrende Abläufe automatisieren</span><small class="de" >manuelle Arbeit aus dem Alltag nehmen</small></div><div class="door"><svg viewBox="0 0 40 20"><path d="M2 10h30"/><circle cx="35" cy="10" r="4"/></svg></div><div class="have"><b class="de" >Rechnungen, Anfragen, Reports</b><br><span class="de" >Für einen Online-Händler laufen mit n8n und einem PIM-System KI-gestützte Vorgänge zu Rechnungen, Kundenanfragen und dem übrigen Shop-Betrieb. Wöchentliche Reports aus Shop-, Ads- und Analysedaten entstehen automatisch.</span></div></div><div class="mission"><div class="ask"><span class="de" >Anwendungen und Systeme verknüpfen</span><small class="de" >Tools, Software, Datenquellen</small></div><div class="door"><svg viewBox="0 0 40 20"><path d="M2 10h30"/><circle cx="35" cy="10" r="4"/></svg></div><div class="have"><b class="de" >MCP und n8n als Brücke</b><br><span class="de" >Auf eigenen Cloud-Servern laufen bei mir Docker, n8n, Ollama, Open WebUI und die Vektordatenbank Qdrant. Beim Landesamt habe ich Datenprodukte aus Satellitendaten in behördliche Fachverfahren integriert.</span></div></div><div class="mission"><div class="ask"><span class="de" >Mit den Fachbereichen arbeiten</span><small class="de" >Anforderungen klären, passende Lösungen umsetzen</small></div><div class="door"><svg viewBox="0 0 40 20"><path d="M2 10h30"/><circle cx="35" cy="10" r="4"/></svg></div><div class="have"><b class="de" >Aus der Sprechstunde in den Ablauf</b><br><span class="de" >In der KI-Sprechstunde kommen die Fragen direkt aus dem Arbeitsalltag der Beschäftigten. Daraus entstehen Werkzeuge, die Behörden heute nutzen, und Schulungen für Landesbehörden.</span></div></div><div class="mission"><div class="ask"><span class="de" >Neue Claude-Funktionen bewerten</span><small class="de" >dokumentieren und präsentieren</small></div><div class="door"><svg viewBox="0 0 40 20"><path d="M2 10h30"/><circle cx="35" cy="10" r="4"/></svg></div><div class="have"><b class="de" >Testen, bevor ich empfehle</b><br><span class="de" >Cloud-Modelle vergleiche ich systematisch mit Open-Source-Modellen. Ein selbst gebautes Verifier-System führt Antworten mehrerer Modelle zusammen. Ergebnisse erkläre ich in Vorträgen und als Co-Host des Podcasts PROMPTgenau.</span></div></div></div><div class="req"><div><span class="de q" >Claude-Praxis</span><h3 class="de" >Über zwei Jahre, intensiv</h3><p class="de" >Eigene Automatisierungsprojekte und Softwareentwicklung mit Claude und ChatGPT, heute mit Claude-Max-Abo. Claude Code, MCP und n8n als Automatisierungsplattform gehören zum Werkzeugkasten.</p></div><div><span class="de q" >Prozessautomatisierung</span><h3 class="de" >Nachweisbar im echten Betrieb</h3><p class="de" >Rechnungen, Kundenanfragen und Shop-Betrieb eines Online-Händlers laufen KI-gestützt mit n8n und einem PIM-System. Diese Arbeit mache ich ehrenamtlich neben dem Beruf.</p></div><div><span class="de q" >Anforderungen übersetzen</span><h3 class="de" >Von der Fachfrage zum Werkzeug</h3><p class="de" >Aus einer Fachfrage beim Landesamt wurde der WaterMaskAnalyzer, den das Landesamt im Copernicus-Projekt BIGFE weiterentwickelt hat. 2022 als Erstautor in Remote Sensing veröffentlicht.</p></div><div><span class="de q" >Deutsch</span><h3 class="de" >Muttersprache</h3><p class="de" >Dazu Englisch auf Niveau B2+. Texte für Behörden, Gremien und einen Podcast gehören zu meinem Alltag.</p></div></div></div></section><section class="block" id="governance"><div class="wrap"><span class="de eyebrow" >Passpunkte</span><h2 class="de" >Vier Stellen auf eurer Website. Was ich dafür mitbringe.</h2><p class="de intro" >Gelesen auf dpt-gmbh.de am 30. November 2026.</p><div class="gov"><article><span class="de k" >Startseite · So läuft es ab</span><h3 class="de" >Anfrage, Angebot, Termin, Protokoll</h3><p class="de" >Eine Anfrage nennt ungefähr die Gerätezahl und den Standort. Claude kann daraus einen Angebotsentwurf vorbereiten und offene Angaben nachfragen. Bei einem Online-Händler laufen Kundenanfragen schon heute so, mit n8n und einem Sprachmodell.</p></article><article><span class="de k" >Startseite · Bezahlung</span><h3 class="de" >Sammelrechnung und Monatsreporting</h3><p class="de" >Rahmenverträge mit festen Intervallen brauchen saubere Abrechnung und regelmäßige Berichte. Rechnungsvorgänge und wöchentliche Reports aus mehreren Datenquellen habe ich für den Online-Händler automatisiert.</p></article><article><span class="de k" >Präsentation · Unsere Prüfsoftware</span><h3 class="de" >Eigene Software, App und Kundenportal</h3><p class="de" >Ihr habt eine eigene Prüfsoftware, die DPT-App und das Portal KIZ. Über MCP und n8n lassen sich Sprachmodelle an solche Systeme anbinden, ohne sie umzubauen. Mit Claude Code arbeite ich nah an der Softwareentwicklung.</p></article><article><span class="de k" >Gerichtsfestigkeit · Listenprotokoll</span><h3 class="de" >Messwerte mit Grenzwerten, Durchfallquote</h3><p class="de" >Protokolle als PDF oder Excel sind strukturierte Daten. Sechs Jahre habe ich Mess- und Ereignisdaten in der Umweltverwaltung erfasst, gepflegt und ausgewertet. Die Prüfung selbst bleibt bei euren befähigten Prüfern.</p></article></div><p class="de note" >Quellen dpt-gmbh.de, /unternehmen/gerichtsfestigkeit/ und die Unternehmenspräsentation 2025.</p></div></section><section class="block" id="path"><div class="wrap"><span class="de eyebrow" >Weg</span><h2 class="de" >Von Messdaten zu automatisierten Abläufen.</h2><p class="de intro" >Der rote Faden sind Daten und Abläufe. Aus einer Fachfrage wird ein Werkzeug, das andere jeden Tag nutzen. Manchmal ist am Ende keine KI nötig, und das sage ich dann auch.</p><div class="river"><ol class="stations"><li class="station now"><div class="de when" >seit über 2 Jahren</div><div class="what"><h3 class="de" >Claude und ChatGPT in der eigenen Praxis</h3><div class="de org" >privat, eigene Mittel, heute mit Claude-Max-Abo</div><p class="de" >Intensiv für eigene Automatisierungsprojekte und Softwareentwicklung. Dazu eigene Cloud-Server mit Docker, n8n, Ollama, Open WebUI und Qdrant und ehrenamtlich die KI-gestützte Automatisierung eines Online-Händlers mit n8n und einem PIM-System.</p><div class="tags"><span class="tag hot">Claude</span><span class="tag hot">Claude Code</span><span class="tag hot">MCP</span><span class="tag hot">n8n</span><span class="tag hot">PIM</span><span class="tag hot">Rechnungen</span><span class="tag hot">Kundenanfragen</span><span class="tag hot">Reports</span></div></div></li><li class="station"><div class="de when" >03/2022 – heute</div><div class="what"><h3 class="de" >Sachbearbeiter Digitale Infrastruktur, Schwerpunkt KI-Use-Cases, Prototypen und Enablement</h3><div class="de org" >Digitalagentur Sachsen (DiAS), Dresden</div><p class="de" >Anwendungsfälle finden, in denen KI Beschäftigten Arbeit abnimmt, Prototyp bauen, Ergebnis in den Alltag der Behörden bringen. Use-Case-Radar, Feasibility-Analyzer, Glasfaser-Dashboard. KI-Sprechstunde zu EU AI Act und Datenschutz, Schulungen, Podcast PROMPTgenau.</p><div class="tags"><span class="tag hot">Use-Cases</span><span class="tag hot">Prototypen</span><span class="tag hot">Modellauswahl</span><span class="tag hot">Sprechstunde</span><span class="tag">Schulungen</span><span class="tag">EU AI Act</span></div></div></li><li class="station"><div class="de when" >09/2020 – 02/2022</div><div class="what"><h3 class="de" >Referent, sächsischer Flussgebietskoordinator</h3><div class="de org" >Sächsisches Staatsministerium für Energie, Klimaschutz, Umwelt und Landwirtschaft, Referat 44</div><p class="de" >Fachliche Grundsatzangelegenheiten der Gewässerbewirtschaftung, behördenübergreifende Vorbereitung nationaler und internationaler Gremien, Koordinierung der sächsischen Beiträge zur Wasserrahmenrichtlinie und Hochwasserrisikomanagement-Richtlinie.</p><div class="tags"><span class="tag hot">Koordination</span><span class="tag">Gremien</span><span class="tag">Anforderungen</span></div></div></li><li class="station"><div class="de when" >03/2016 – 08/2020</div><div class="what"><h3 class="de" >Referent für Ereignisanalyse (Landeshochwasserzentrum, Gewässerkunde)</h3><div class="de org" >Landestalsperrenverwaltung, tätig für das LfULG, Dresden</div><p class="de" >Hochwasser- und Niedrigwasserdaten erfasst, gesichert und ausgewertet, Datenpflege der Hochwassermarken, webbasiertes Beteiligungsportal, Datenprodukte in behördliche Fachverfahren integriert, Demoanwendung auf Google Earth Engine (später WaterMaskAnalyzer), Ausschreibung und Vergabe von Projektleistungen.</p><div class="tags"><span class="tag hot">Datenpflege</span><span class="tag hot">Fachverfahren</span><span class="tag">GIS</span><span class="tag">Vergabe</span></div></div></li><li class="station"><div class="de when" >12/2014 – 02/2016</div><div class="what"><h3 class="de" >Projektingenieur in der Innovationsabteilung</h3><div class="de org" >GIP Grundwasser-Ingenieurbau-Planung GmbH, Dresden</div><p class="de" >Förderprojekt der Sächsischen Aufbaubank zur Weiterentwicklung von Technologien für Flusskläranlagen am Beispiel der „Braunen Spree“.</p><div class="tags"><span class="tag">Förderprojekt</span><span class="tag">Innovation</span></div></div></li><li class="station"><div class="de when" >2008 – 2014</div><div class="what"><h3 class="de" >B. Sc. und M. Sc. Wasserwirtschaft</h3><div class="de org" >Technische Universität Dresden</div><p class="de" >Master mit 1,3; Schwerpunkte Gewässerentwicklung, Naturnaher Wasserbau, Grundwasserbewirtschaftung mit Computermodellen; Hydroinformatik.</p><div class="tags"><span class="tag">Hydroinformatik</span><span class="tag">Modellierung</span></div></div></li></ol></div></div></section><section class="block" id="plan"><div class="wrap"><span class="de eyebrow" >Erste 90 Tage</span><h2 class="de" >Verstehen, bauen, messen.</h2><p class="de intro" >Jeder Schritt endet mit etwas, das die Fachbereiche sehen und nutzen können.</p><div class="plan"><div class="step"><span class="de k" >Tag 1–30 · Verstehen</span><h3 class="de" >Abläufe und Zeitfresser</h3><ul><li class="de" >Mit Innendienst, Projektmanagement, Rechnungsstellung und Recruiting die Abläufe mit viel Wiederholung aufnehmen</li><li class="de" >Je Ablauf messen, was ein Vorgang heute kostet, und die Kandidaten nach Nutzen und Machbarkeit bewerten</li><li class="de" >Klären, welche Daten in welches Modell dürfen, besonders bei Kliniken und öffentlichen Auftraggebern</li></ul></div><div class="step"><span class="de k" >Tag 31–60 · Bauen</span><h3 class="de" >Ein Ablauf im echten Betrieb</h3><ul><li class="de" >Einen Ablauf wählen, zum Beispiel Anfrage bis Angebotsentwurf, und mit Claude, n8n und den vorhandenen Systemen umsetzen</li><li class="de" >Mit dem Fachbereich testen, Fehlerfälle sammeln, Prüfschritte einbauen</li><li class="de" >Lösung so dokumentieren, dass sie auch ohne mich läuft</li></ul></div><div class="step"><span class="de k" >Tag 61–90 · Messen</span><h3 class="de" >Wirkung zeigen, nächste Fälle</h3><ul><li class="de" >Vorher-nachher-Vergleich an die Geschäftsführung</li><li class="de" >Zweiten und dritten Fall starten, neue Claude-Funktionen gegen echte Aufgaben prüfen</li><li class="de" >Kurze Schulung für die beteiligten Teams</li></ul></div></div><p class="de note" >Ein Plan von außen. Er ändert sich an dem Tag, an dem ich sehe, wie DPT wirklich arbeitet.</p></div></section><section class="docs" id="documents"><div class="wrap">
+    <div class="doc-head" id="cover"><div><span class="de eyebrow" >Dokument 1</span><h2 class="de" >Anschreiben</h2></div><button class="btn" type="button" data-print="cover"><span class="de" >Als PDF drucken</span></button></div>
+    <article class="doc cover" id="doc-cover">
+      <div class="name">Stephan Büttig</div>
+      <div class="contact"><span>Dresden</span><span>linkedin.com/in/stephan-büttig</span></div>
+      <div class="contact"><span class="de" >M. Sc. Wasserwirtschaft (TU Dresden)</span></div>
+      <hr>
+      <div class="de subject" >Bewerbung als Claude AI Automatisierungsexperte (m/w/d), remote</div>
+      <div class="de dateline" >DPT Deutsche Prüftechnik GmbH · Waldeckerstraße 4, 64546 Mörfelden-Walldorf · 30. November 2026</div>
+      <p class="de" >Hallo DPT-Team,</p>
+      <p class="de" >auf eurer Startseite steht, wie eine Prüfung bei euch abläuft. Anfrage, Angebot und Termin, Prüfung vor Ort, Protokoll in der App, danach Sammelrechnung oder Monatsreporting. In dieser Kette steckt viel wiederkehrende Arbeit, die Claude abnehmen kann. Solche Abläufe automatisiere ich mit Claude und n8n, und Claude nutze ich seit über zwei Jahren intensiv. Darum bewerbe ich mich bei euch.</p>
+      <p class="de" >Ich bin Ingenieur für Wasserwirtschaft (M. Sc., TU Dresden) und seit 2014 im Beruf. Seit 2022 finde ich bei der Digitalagentur Sachsen Anwendungsfälle, in denen KI Beschäftigten Arbeit abnimmt, und bringe sie in den Alltag der Behörden. Was ich für eure Aufgaben mitbringe, in Kürze.</p>
+      <ul class="ach"><li class="de" ><b>Claude in der Praxis</b><br>Seit über zwei Jahren nutze ich Claude und ChatGPT intensiv für eigene Automatisierungsprojekte und Softwareentwicklung, heute mit einem Claude-Max-Abo. Dazu Claude Code, MCP und n8n als Plattform, die Claude mit den übrigen Systemen verbindet.</li><li class="de" ><b>Automatisierte Geschäftsprozesse</b><br>Bei einem Online-Händler laufen mit n8n und einem PIM-System KI-gestützte Vorgänge zu Rechnungen, Kundenanfragen und dem Shop-Betrieb, dazu wöchentliche Reports. Diese Arbeit mache ich ehrenamtlich.</li><li class="de" ><b>Systeme verknüpfen</b><br>Eigene Cloud-Server mit Docker, n8n, Ollama, Open WebUI und Qdrant. Beim Landesamt habe ich Datenprodukte in behördliche Fachverfahren integriert.</li><li class="de" ><b>Potenziale bewerten</b><br>Mit dem Use-Case-Radar bewerte ich Ideen nach Nutzen und Machbarkeit, mit dem Feasibility-Analyzer prüfe ich, ob ein Vorhaben trägt.</li><li class="de" ><b>Öffentliche Auftraggeber von innen</b><br>Ausschreibung und Vergabe kenne ich aus der Verwaltung, EU AI Act und Datenschutz aus der KI-Sprechstunde. Das hilft, wenn Kliniken und Behörden fragen, wo ihre Daten landen.</li></ul>
+      <p class="de" >Mit Elektroprüfungen habe ich noch nicht gearbeitet. Das Fachwissen bleibt bei euren Prüfern. Ich sorge dafür, dass um ihre Arbeit herum weniger Handarbeit anfällt.</p>
+      
+      <p class="de" >Als Arbeitsprobe liegt ein kleiner n8n-Workflow bei, der aus einer Prüfanfrage mit Claude einen Angebotsentwurf für euren Innendienst macht. Gern zeige ich euch im Gespräch, wie ich ihn mit euch an echten Anfragen weiterbauen würde.</p>
+      <p class="de sign" >Viele Grüße<br>Stephan Büttig</p>
+    </article></div></section><footer>Stephan Büttig · Dresden · <span class="de" >30. November 2026</span></footer>
+<script>
+
+(function(){
+  var root=document.documentElement,titles={de:'Stephan Büttig · Claude-Automatisierung für DPT',en:'Stephan Büttig · Claude-Automatisierung für DPT'};
+  function setLang(l){root.lang=l;document.title=titles[l];document.querySelectorAll(".langswitch button").forEach(function(x){x.setAttribute("aria-pressed",String(x.dataset.lang===l))});try{history.replaceState(null,"","#"+l)}catch(e){}}
+  var want=(location.hash.replace("#","")||"");if(want!=="de"&&want!=="en")want="de";
+  setLang(want);
+  document.querySelectorAll(".langswitch button").forEach(function(x){x.addEventListener("click",function(){setLang(x.dataset.lang)})});
+  window.addEventListener("hashchange",function(){var h=location.hash.replace("#","");if(h==="de"||h==="en")setLang(h)});
+  document.querySelectorAll("[data-print]").forEach(function(x){x.addEventListener("click",function(){document.body.setAttribute("data-print",x.getAttribute("data-print"));window.print()})});
+  window.addEventListener("afterprint",function(){document.body.removeAttribute("data-print")});
+})();
+
+(function(){
+
+  var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(!reduce&&"IntersectionObserver" in window){
+    document.querySelectorAll(".hero .reveal").forEach(function(e,i){e.classList.add("pending");setTimeout(function(){e.classList.remove("pending")},200+i*140)});
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}})},{threshold:.3});
+    document.querySelectorAll(".mission,.step,.gov article").forEach(function(r){io.observe(r)});
+  }else{document.querySelectorAll(".mission,.step,.gov article").forEach(function(r){r.classList.add("in")});}
+
+
+  var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(!reduce&&"IntersectionObserver" in window){
+    document.querySelectorAll(".hero .reveal").forEach(function(e,i){e.classList.add("pending");setTimeout(function(){e.classList.remove("pending")},200+i*140)});
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}})},{threshold:.3});
+    document.querySelectorAll(".mission,.step,.gov article").forEach(function(r){io.observe(r)});
+  }else{document.querySelectorAll(".mission,.step,.gov article").forEach(function(r){r.classList.add("in")});}
+
+
+  var river=document.querySelector(".river"),list=river&&river.querySelector(".stations");
+  function drawRiver(){
+    if(!river)return;var old=river.querySelector("svg.path");if(old)old.remove();
+    var dots=list.querySelectorAll(".what");if(dots.length<2)return;
+    var rb=river.getBoundingClientRect(),pts=[];
+    dots.forEach(function(el){var bx=el.getBoundingClientRect();pts.push([bx.left-rb.left+6,bx.top-rb.top+16])});
+    var d="M"+pts[0][0]+" "+pts[0][1];
+    for(var i=1;i<pts.length;i++){var a=pts[i-1],b2=pts[i],m=(a[1]+b2[1])/2;d+=" C"+(a[0]-18)+" "+m+" "+(b2[0]+18)+" "+m+" "+b2[0]+" "+b2[1]}
+    var svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.setAttribute("class","path");svg.setAttribute("viewBox","0 0 "+rb.width+" "+rb.height);svg.setAttribute("preserveAspectRatio","none");
+    var path=document.createElementNS("http://www.w3.org/2000/svg","path");path.setAttribute("d",d);svg.appendChild(path);river.insertBefore(svg,list);
+    var len=path.getTotalLength();path.style.strokeDasharray=len;path.style.strokeDashoffset=reduce?0:len;
+    if(!reduce){var seen=new IntersectionObserver(function(e){if(e[0].isIntersecting){path.style.transition="stroke-dashoffset 2.2s ease";path.style.strokeDashoffset=0;seen.disconnect()}},{threshold:.15});seen.observe(river)}
+  }
+  drawRiver();window.addEventListener("resize",drawRiver);document.querySelectorAll(".langswitch button").forEach(function(x){x.addEventListener("click",function(){setTimeout(drawRiver,50)})});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(drawRiver);
+
+})();
+</script>
+</body>
+</html>
